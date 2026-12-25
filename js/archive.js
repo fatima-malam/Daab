@@ -3,7 +3,7 @@ import { getHabits } from "./habits.js";
 
 const calendarRoot = document.querySelector("#archive-calendar");
 const yearSelect = document.querySelector("#archive-year-select");
-const dayPanel = document.querySelector("#archive-day-panel");
+const habitLegend = document.querySelector("#archive-habit-legend");
 const status = document.querySelector("#archive-status");
 const weekdayNames = ["ح", "ن", "ث", "ر", "خ", "ج", "س"];
 
@@ -20,58 +20,30 @@ function logicalDateKey(date, endTime) {
   return dateKey(date);
 }
 
-function formatArabicDate(key) {
-  return new Intl.DateTimeFormat("ar", {weekday:"long",year:"numeric",month:"long",day:"numeric"})
-    .format(new Date(`${key}T00:00:00`));
-}
-
 let habits = [];
 let logsByDate = new Map();
 let maxDate = "";
 
-function renderDayDetails(key) {
-  const completedIds = logsByDate.get(key) || new Set();
-  dayPanel.replaceChildren();
-  const heading = document.createElement("div");
-  heading.className = "day-panel-heading";
-  const title = document.createElement("h3");
-  title.textContent = formatArabicDate(key);
-  const close = document.createElement("button");
-  close.type = "button";
-  close.textContent = "×";
-  close.setAttribute("aria-label","إغلاق");
-  close.addEventListener("click",()=>{dayPanel.hidden=true;});
-  heading.append(title,close);
-  dayPanel.append(heading);
-
-  const completedHabits = habits.filter(habit=>completedIds.has(habit.id));
-  const pendingHabits = habits.filter(habit=>!completedIds.has(habit.id));
-  if (!completedHabits.length) {
-    const empty=document.createElement("p");
-    empty.className="settings-help";
-    empty.textContent="لا توجد إنجازات مسجلة لهذا اليوم.";
-    dayPanel.append(empty);
-  } else {
-    const list=document.createElement("ul");
-    list.className="archive-day-results";
-    for (const habit of completedHabits) {
-      const item=document.createElement("li");
-      const dot=document.createElement("i");
-      dot.className="habit-dot is-done";
-      dot.style.setProperty("--habit-color",habit.color || "#78936f");
-      const name=document.createElement("span");
-      name.textContent=habit.title;
-      item.append(dot,name);
-      if (habit.status==="archived") {
-        const label=document.createElement("small");
-        label.textContent="مؤرشفة";
-        item.append(label);
-      }
-      list.append(item);
-    }
-    dayPanel.append(list);
+function renderHabitLegend(year) {
+  habitLegend.replaceChildren();
+  const yearStart = String(year) + "-01-01";
+  const yearEnd = String(year) + "-12-31";
+  const habitsInYear = habits.filter(habit =>
+    (!habit.startedOn || habit.startedOn <= yearEnd) &&
+    (!habit.archivedAt || habit.archivedAt.slice(0,10) >= yearStart)
+  );
+  for (const habit of habitsInYear) {
+    const item = document.createElement("span");
+    item.className = "archive-habit-legend-item";
+    const dot = document.createElement("i");
+    dot.className = "habit-dot is-done";
+    dot.style.setProperty("--habit-color", habit.color || "#78936f");
+    const name = document.createElement("span");
+    name.textContent = habit.title;
+    item.append(dot, name);
+    habitLegend.append(item);
   }
-  dayPanel.hidden=false;
+  habitLegend.hidden = habitsInYear.length === 0;
 }
 
 function renderCalendar(year) {
@@ -102,11 +74,9 @@ function renderCalendar(year) {
     const count=new Date(year,month+1,0).getDate();
     for(let day=1;day<=count;day++){
       const key=dateKey(new Date(year,month,day));
-      const button=document.createElement("button");
-      button.type="button";
+      const button=document.createElement("div");
       button.className="calendar-day";
-      button.dataset.date=key;
-      button.disabled=key>maxDate;
+      if(key>maxDate) button.classList.add("is-future");
       if(key===maxDate) button.classList.add("is-today");
       const number=document.createElement("span");
       number.className="day-number";
@@ -126,7 +96,7 @@ function renderCalendar(year) {
         dots.append(dot);
       }
       const completed=(logsByDate.get(key)||new Set()).size;
-      button.setAttribute("aria-label",`${formatArabicDate(key)}، ${completed} إنجازات`);
+      button.setAttribute("aria-label", `${day}، ${completed} إنجازات`);
       grid.append(button);
     }
     card.append(grid);
@@ -138,15 +108,9 @@ async function loadArchive() {
   status.textContent="";
   calendarRoot.replaceChildren();
   const year=Number(yearSelect.value);
+  renderHabitLegend(year);
   renderCalendar(year);
-  dayPanel.hidden=true;
 }
-
-calendarRoot.addEventListener("click",event=>{
-  const button=event.target.closest("button[data-date]");
-  if(!button || button.disabled) return;
-  renderDayDetails(button.dataset.date);
-});
 
 yearSelect.addEventListener("change",loadArchive);
 
