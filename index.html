@@ -40,10 +40,14 @@
       </div>
 
       <p id="status" class="status-message" role="status" aria-live="polite"></p>
-      <div class="log-date-control">
-        <label for="log-date">سجل الإنجاز ليوم</label>
-        <input id="log-date" type="date" aria-label="اختيار تاريخ تسجيل الإنجاز">
-      </div>
+      <section class="calendar-section" aria-labelledby="calendar-title">
+        <div class="calendar-heading">
+          <div><h3 id="calendar-title">تقويم العادات</h3><p>اختاري يومًا لمراجعة إنجازاتك وتسجيلها.</p></div>
+          <strong id="calendar-year"></strong>
+        </div>
+        <div id="year-calendar" class="year-calendar" aria-label="تقويم السنة الحالية"></div>
+        <div id="day-habits-panel" class="day-habits-panel" hidden aria-live="polite"></div>
+      </section>
       <div id="habit-list" class="habit-list"></div>
     </section>
 
@@ -96,6 +100,8 @@
         <input id="habit-title" name="title" type="text" maxlength="100" required placeholder="مثال: القراءة">
         <label for="habit-description">وصف (اختياري)</label>
         <textarea id="habit-description" name="description" rows="3" maxlength="500" placeholder="ما الذي تريدين الالتزام به؟"></textarea>
+        <label for="habit-color">لون العادة في التقويم</label>
+        <div class="habit-color-control"><input id="habit-color" name="color" type="color" value="#78936f"><span>اختاري لونًا يميز هذه العادة.</span></div>
         <div class="form-actions">
           <button class="button button-primary" id="save-habit-button" type="submit">حفظ العادة</button>
           <button class="button button-quiet" id="cancel-form-button" type="button">إلغاء</button>
