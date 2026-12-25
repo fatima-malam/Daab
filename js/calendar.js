@@ -126,7 +126,11 @@ async function renderCalendar(selectedDate = null) {
   const now = new Date();
   const maxDate = logicalDateKey(now, settings?.dayEndTime || "00:00");
   const year = Number(maxDate.slice(0, 4));
-  yearLabel.textContent = String(year);
+  const currentMonth = Number(maxDate.slice(5, 7)) - 1;
+  const quarterStartMonth = Math.floor(currentMonth / 3) * 3;
+  const quarterNames = ["الأول", "الثاني", "الثالث", "الرابع"];
+  const quarterNumber = Math.floor(currentMonth / 3);
+  yearLabel.textContent = `الربع ${quarterNames[quarterNumber]} · ${year}`;
   calendarRoot.replaceChildren();
 
   const logsByDate = new Map();
@@ -144,7 +148,8 @@ async function renderCalendar(selectedDate = null) {
     }
   }
 
-  for (let month = 0; month < 12; month++) {
+  // اعرض أشهر الربع الحالي التي بدأت فقط، بترتيب يجعل الشهر الحالي أقصى اليمين.
+  for (let month = currentMonth; month >= quarterStartMonth; month--) {
     const card = document.createElement("section");
     card.className = "month-card";
     const title = document.createElement("h4");
