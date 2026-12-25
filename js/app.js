@@ -150,6 +150,32 @@ function closeForm() {
   editingHabitId = null;
 }
 
+async function handleAddHabitClick() {
+  addButton.disabled = true;
+
+  try {
+    const [settings, activeHabits] = await Promise.all([
+      getSettings(),
+      getHabits({ status: "active" }),
+    ]);
+    const capacity = Number(settings?.capacity ?? 1);
+
+    if (activeHabits.length >= capacity) {
+      closeForm();
+      showStatus("وصلتِ إلى الحد الأقصى للعادات النشطة. أنجزي عاداتك الحالية لزيادة السعة.", true);
+      await renderCapacity();
+      return;
+    }
+
+    showStatus();
+    openForm();
+  } catch (error) {
+    showStatus(error.message || "تعذر التحقق من السعة المتاحة.", true);
+  } finally {
+    addButton.disabled = false;
+  }
+}
+
 async function handleFormSubmit(event) {
   event.preventDefault();
   saveButton.disabled = true;
@@ -240,7 +266,7 @@ function switchView(view) {
   renderHabits();
 }
 
-addButton.addEventListener("click", () => openForm());
+addButton.addEventListener("click", handleAddHabitClick);
 document.querySelector("#close-form-button").addEventListener("click", closeForm);
 document.querySelector("#cancel-form-button").addEventListener("click", closeForm);
 habitForm.addEventListener("submit", handleFormSubmit);
