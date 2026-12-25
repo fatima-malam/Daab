@@ -1,4 +1,5 @@
-import { DB_NAME, initializeDatabase, getSettings, getAllRecords, getRecordsByIndex } from "./database.js";
+import { DB_NAME, initializeDatabase, getSettings, saveSettings, getAllRecords, getRecordsByIndex } from "./database.js";
+import { createBackup, restoreBackup } from "./backup.js";
 import { evaluateClosedMonths } from "./monthly.js";
 import { getDailyLogsForDate, getDailyLog, setDailyLog } from "./logs.js";
 import { getStepsForHabit, createInitialStep, addNextStep, updateStep } from "./steps.js";
@@ -34,6 +35,15 @@ function localDateKey(date = new Date()) {
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
+}
+
+function logicalDateKey(date, dayEndTime) {
+  const [endHour, endMinute] = String(dayEndTime || "00:00").split(":").map(Number);
+  const boundaryMinutes = (endHour || 0) * 60 + (endMinute || 0);
+  const currentMinutes = date.getHours() * 60 + date.getMinutes();
+  const logicalDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  if (currentMinutes < boundaryMinutes) logicalDate.setDate(logicalDate.getDate() - 1);
+  return localDateKey(logicalDate);
 }
 
 function showStatus(message = "", isError = false) {
@@ -487,6 +497,10 @@ logDateInput.addEventListener("change", () => {
   renderHabits();
 });
 
+saveSettingsButton.addEventListener("click", handleSaveSettings);
+exportBackupButton.addEventListener("click", handleExportBackup);
+importBackupButton.addEventListener("click", () => backupFileInput.click());
+backupFileInput.addEventListener("change", handleImportBackup);
 addButton.addEventListener("click", handleAddHabitClick);
 document.querySelector("#close-form-button").addEventListener("click", closeForm);
 document.querySelector("#cancel-form-button").addEventListener("click", closeForm);
