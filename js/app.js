@@ -516,6 +516,7 @@ async function handleSaveSettings() {
     selectedDate = logicalDateKey(new Date(), dayEndTimeInput.value);
     logDateInput.value = selectedDate;
     await updateLogDateLimit();
+    document.dispatchEvent(new CustomEvent("daab:calendar-settings-updated"));
     await renderHabits();
     showStatus("تم حفظ الإعدادات وتحديث تاريخ تسجيل الإنجاز.");
   } catch (error) {
@@ -598,6 +599,16 @@ saveSettingsButton.addEventListener("click", handleSaveSettings);
 exportBackupButton.addEventListener("click", handleExportBackup);
 importBackupButton.addEventListener("click", () => backupFileInput.click());
 backupFileInput.addEventListener("change", handleImportBackup);
+
+document.addEventListener("daab:calendar-updated", (event) => {
+  selectedDate = event.detail.date;
+  if (logDateInput) logDateInput.value = selectedDate;
+  renderHabits();
+});
+document.addEventListener("daab:calendar-settings-updated", () => {
+  const panel = document.querySelector("#day-habits-panel");
+  if (panel) panel.hidden = true;
+});
 
 addButton.addEventListener("click", handleAddHabitClick);
 document.querySelector("#close-form-button").addEventListener("click", closeForm);
