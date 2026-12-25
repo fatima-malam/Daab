@@ -488,6 +488,83 @@ function switchView(view) {
 }
 
 const logDateInput = document.querySelector("#log-date");
+const dayEndTimeInput = document.querySelector("#day-end-time");
+const saveSettingsButton = document.querySelector("#save-settings-button");
+const exportBackupButton = document.querySelector("#export-backup-button");
+const importBackupButton = document.querySelector("#import-backup-button");
+const backupFileInput = document.querySelector("#backup-file-input");
+
+async function loadSettingsIntoForm() {
+  const settings = await getSettings();
+  dayEndTimeInput.value = settings?.dayEndTime || "00:00";
+}
+
+async function handleSaveSettings() {
+  saveSettingsButton.disabled = true;
+  try {
+    const settings = await getSettings();
+    await saveSettings({ ...settings, dayEndTime: dayEndTimeInput.value });
+    selectedDate = logicalDateKey(new Date(), dayEndTimeInput.value);
+    logDateInput.value = selectedDate;
+    await renderHabits();
+    showStatus("تم حفظ الإعدادات وتحديث تاريخ تسجيل الإنجاز.");
+  } catch (error) {
+    showStatus(error.message || "تعذر حفظ الإعدادات.", true);
+  } finally {
+    saveSettingsButton.disabled = false;
+  }
+}
+
+async function handleExportBackup() {
+  exportBackupButton.disabled = true;
+  try {
+    const backup = await createBackup();
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `daab-backup-${localDateKey()}.json`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showStatus("تم تجهيز ملف النسخة الاحتياطية.");
+  } catch (error) {
+    showStatus(error.message || "تعذر تصدير النسخة الاحتياطية.", true);
+  } finally {
+    exportBackupButton.disabled = false;
+  }
+}
+
+async function handleImportBackup(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  backupFileInput.value = "";
+  if (!window.confirm("سيؤدي الاستيراد إلى حذف واستبدال جميع البيانات الحالية في دأب ببيانات الملف. لا يمكن التراجع عن هذه العملية. هل تريدين المتابعة؟")) return;
+
+  importBackupButton.disabled = true;
+  try {
+    const backup = JSON.parse(await file.text());
+    await restoreBackup(backup);
+    await loadSettingsIntoForm();
+    selectedDate = logicalDateKey(new Date(), dayEndTimeInput.value);
+    logDateInput.value = selectedDate;
+    currentView = "active";
+    activeTab.classList.add("is-active");
+    archivedTab.classList.remove("is-active");
+    activeTab.setAttribute("aria-selected", "true");
+    archivedTab.setAttribute("aria-selected", "false");
+    addButton.hidden = false;
+    closeForm();
+    await renderHabits();
+    await renderMonthlyHistory();
+    showStatus("تم استيراد النسخة الاحتياطية واستبدال البيانات الحالية.");
+  } catch (error) {
+    showStatus(error.message || "تعذر استيراد النسخة الاحتياطية. لم تُستبدل البيانات إذا كان الملف غير صالح.", true);
+  } finally {
+    importBackupButton.disabled = false;
+  }
+}
 
 logDateInput.value = selectedDate;
 logDateInput.addEventListener("change", () => {
@@ -501,6 +578,7 @@ saveSettingsButton.addEventListener("click", handleSaveSettings);
 exportBackupButton.addEventListener("click", handleExportBackup);
 importBackupButton.addEventListener("click", () => backupFileInput.click());
 backupFileInput.addEventListener("change", handleImportBackup);
+
 addButton.addEventListener("click", handleAddHabitClick);
 document.querySelector("#close-form-button").addEventListener("click", closeForm);
 document.querySelector("#cancel-form-button").addEventListener("click", closeForm);
