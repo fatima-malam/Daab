@@ -272,24 +272,36 @@ export async function deleteHabitPermanently(habitId) {
       throw new Error("لم نعثر على هذه العادة.");
     }
 
-    const relatedRecords = [
-      ["steps", "by-habit"],
-      ["dailyLogs", "by-habit"],
-      ["monthlyResults", "by-habit"],
-    ];
+    function deleteMatchingRecords(storeName, indexName) {
+      return new Promise((resolve, reject) => {
+        const request = transaction
+          .objectStore(storeName)
+          .index(indexName)
+          .openCursor(IDBKeyRange.only(habitId));
 
-    for (const [storeName, indexName] of relatedRecords) {
-      const store = transaction.objectStore(storeName);
-      const records = await requestValue(
-        store.index(indexName).getAll(habitId),
-      );
+        request.onsuccess = () => {
+          const cursor = request.result;
+          if (!cursor) {
+            resolve();
+            return;
+          }
 
-      for (const record of records) {
-        store.delete(record.id);
-      }
+          cursor.delete();
+          cursor.continue();
+        };
+
+        request.onerror = () => reject(request.error);
+      });
     }
 
+    const cleanupTasks = [
+      deleteMatchingRecords("steps", "by-habit"),
+      deleteMatchingRecords("dailyLogs", "by-habit"),
+      deleteMatchingRecords("monthlyResults", "by-habit"),
+    ];
+
     habitsStore.delete(habitId);
+    await Promise.all(cleanupTasks);
     await completed;
     return true;
   } finally {
