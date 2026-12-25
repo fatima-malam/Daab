@@ -1,4 +1,5 @@
 import { DB_NAME, initializeDatabase, getSettings } from "./database.js";
+import { evaluateClosedMonths } from "./monthly.js";
 import { getDailyLogsForDate, getDailyLog, setDailyLog } from "./logs.js";
 import {
   createHabit,
@@ -319,7 +320,11 @@ archivedTab.addEventListener("click", () => switchView("archived"));
 try {
   await initializeDatabase();
   console.info(`Daab database initialized: ${DB_NAME}`);
+  const monthlyEvaluation = await evaluateClosedMonths();
   await renderHabits();
+  if (monthlyEvaluation.evaluatedCount > 0) {
+    showStatus("اكتمل التقييم الشهري للعادات. يمكنك مراجعة سعتك الحالية.");
+  }
 } catch (error) {
   showStatus(error.message || "تعذر تهيئة قاعدة البيانات المحلية.", true);
   console.error("Daab initialization error:", error);
