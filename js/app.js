@@ -92,6 +92,18 @@ function renderHabit(habit, completed) {
   actions.className = "habit-actions";
 
   if (habit.status === "active") {
+    const logButton = makeButton(
+      completed ? "تم الإنجاز ✓" : "تسجيل الإنجاز",
+      "toggle-log",
+      completed
+        ? "small-button completion-button is-completed"
+        : "small-button completion-button",
+    );
+    logButton.setAttribute("aria-pressed", String(completed));
+    actions.append(logButton);
+  }
+
+  if (habit.status === "active") {
     actions.append(
       makeButton("تعديل", "edit"),
       makeButton("أرشفة", "archive"),
