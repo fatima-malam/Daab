@@ -323,7 +323,6 @@ function openForm(habit = null) {
   titleInput.value = habit?.title ?? "";
   descriptionInput.value = habit?.description ?? "";
   colorInput.value = habit?.color ?? "#78936f";
-  colorInput.value = habit?.color ?? "#78936f";
   formPanel.hidden = false;
   titleInput.focus();
   formPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
