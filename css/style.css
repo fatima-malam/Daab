@@ -373,3 +373,82 @@ textarea {
     gap: .25rem;
   }
 }
+
+
+.history-section {
+  margin-top: 2.25rem;
+}
+
+.monthly-history-list {
+  display: grid;
+  gap: .8rem;
+  margin-top: 1rem;
+}
+
+.history-card {
+  padding: 1rem 1.1rem;
+  border: 1px solid #e5e0d6;
+  border-radius: 13px;
+  background: #fffefa;
+}
+
+.history-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+
+.history-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.history-outcome {
+  color: #a04438;
+  font-size: .82rem;
+}
+
+.history-outcome.is-passed,
+.history-results .is-passed {
+  color: #596b50;
+}
+
+.history-capacity {
+  margin: .45rem 0 0;
+  color: #777366;
+  font-size: .85rem;
+}
+
+.history-results {
+  display: grid;
+  gap: .5rem;
+  margin: .9rem 0 0;
+  padding: .8rem 1.2rem 0 0;
+  border-top: 1px solid #eeeae2;
+}
+
+.history-results li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .35rem .75rem;
+  font-size: .85rem;
+}
+
+.history-result-details {
+  color: #777366;
+}
+
+.history-results .is-not-passed {
+  color: #a04438;
+  font-size: .8rem;
+}
+
+@media (max-width: 520px) {
+  .history-card-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
