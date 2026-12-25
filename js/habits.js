@@ -69,7 +69,7 @@ export async function createHabit(input) {
     const capacity = Number(settings?.capacity ?? 1);
 
     if (habits.length >= capacity) {
-      transaction.abort();
+      await completed;
       throw new Error("وصلتِ إلى الحد الحالي للعادات النشطة. أكملي شهرًا ناجحًا لزيادة السعة.");
     }
 
@@ -146,12 +146,12 @@ export async function updateHabit(habitId, changes) {
     const habit = await requestValue(store.get(habitId));
 
     if (!habit) {
-      transaction.abort();
+      await completed;
       throw new Error("لم نعثر على هذه العادة.");
     }
 
     if (habit.status !== "active") {
-      transaction.abort();
+      await completed;
       throw new Error("لا يمكن تعديل عادة مؤرشفة.");
     }
 
@@ -185,7 +185,7 @@ export async function archiveHabit(habitId) {
     }
 
     if (habit.status === "archived") {
-      transaction.abort();
+      await completed;
       return habit;
     }
 
@@ -226,12 +226,12 @@ export async function restoreHabit(habitId) {
     }
 
     if (habit.status === "active") {
-      transaction.abort();
+      await completed;
       return habit;
     }
 
     if (activeHabits.length >= Number(settings?.capacity ?? 1)) {
-      transaction.abort();
+      await completed;
       throw new Error("لا توجد سعة متاحة لاستعادة هذه العادة حاليًا.");
     }
 
