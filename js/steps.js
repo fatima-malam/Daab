@@ -89,43 +89,60 @@ export async function addNextStep(habitId, value) {
     const stepsStore = transaction.objectStore("steps");
     const resultsStore = transaction.objectStore("monthlyResults");
 
-    const [steps, results] = await Promise.all([
-      requestValue(stepsStore.index("by-habit").getAll(habitId)),
-      requestValue(resultsStore.index("by-habit").getAll(habitId)),
-    ]);
+    const stepsRequest = stepsStore.index("by-habit").getAll(habitId);
+    const resultsRequest = resultsStore.index("by-habit").getAll(habitId);
 
-    if (!steps.length) {
-      await completed;
-      throw new Error("أضيفي الخطوة الأولى أولًا؛ وهي اختيارية ويمكن إضافتها في أي وقت.");
-    }
+    let createdStep = null;
+    let failure = null;
+    let readyCount = 0;
 
-    const usedCycleIds = new Set(steps.map((step) => step.cycleId).filter(Boolean));
-    const availableResult = results
-      .filter((result) => result.passed && !usedCycleIds.has(result.cycleId))
-      .sort((a, b) => a.year - b.year || a.month - b.month)[0];
+    const tryCreate = () => {
+      readyCount += 1;
+      if (readyCount !== 2) return;
 
-    if (!availableResult) {
-      await completed;
-      throw new Error("تُتاح خطوة جديدة بعد اجتياز تقييم شهري لم تُستخدم مكافأته لإضافة خطوة.");
-    }
+      const steps = stepsRequest.result;
+      const results = resultsRequest.result;
 
-    const nextOrder = Math.max(...steps.map((step) => Number(step.order) || 0)) + 1;
-    for (const step of steps) {
-      if (step.isCurrent) stepsStore.put({ ...step, isCurrent: false });
-    }
+      if (!steps.length) {
+        failure = new Error("أضيفي الخطوة الأولى أولًا؛ وهي اختيارية ويمكن إضافتها في أي وقت.");
+        return;
+      }
 
-    const step = {
-      id: makeId(),
-      habitId,
-      title,
-      order: nextOrder,
-      isCurrent: true,
-      cycleId: availableResult.cycleId,
-      createdAt: new Date().toISOString(),
+      const usedCycleIds = new Set(steps.map((step) => step.cycleId).filter(Boolean));
+      const availableResult = results
+        .filter((result) => result.passed && !usedCycleIds.has(result.cycleId))
+        .sort((a, b) => a.year - b.year || a.month - b.month)[0];
+
+      if (!availableResult) {
+        failure = new Error("تُتاح خطوة جديدة بعد اجتياز تقييم شهري لم تُستخدم مكافأته لإضافة خطوة.");
+        return;
+      }
+
+      const nextOrder = Math.max(...steps.map((step) => Number(step.order) || 0)) + 1;
+      for (const step of steps) {
+        if (step.isCurrent) stepsStore.put({ ...step, isCurrent: false });
+      }
+
+      createdStep = {
+        id: makeId(),
+        habitId,
+        title,
+        order: nextOrder,
+        isCurrent: true,
+        cycleId: availableResult.cycleId,
+        createdAt: new Date().toISOString(),
+      };
+      stepsStore.add(createdStep);
     };
-    stepsStore.add(step);
+
+    stepsRequest.onsuccess = tryCreate;
+    resultsRequest.onsuccess = tryCreate;
+    stepsRequest.onerror = () => { failure = stepsRequest.error; };
+    resultsRequest.onerror = () => { failure = resultsRequest.error; };
+
     await completed;
-    return step;
+    if (failure) throw failure;
+    return createdStep;
   } finally {
     db.close();
   }
@@ -138,16 +155,22 @@ export async function updateStep(stepId, value) {
     const transaction = db.transaction("steps", "readwrite");
     const completed = completeTransaction(transaction);
     const store = transaction.objectStore("steps");
-    const step = await requestValue(store.get(stepId));
+    const request = store.get(stepId);
+    let updatedStep = null;
+    let failure = null;
 
-    if (!step) {
-      await completed;
-      throw new Error("لم نعثر على هذه الخطوة.");
-    }
+    request.onsuccess = () => {
+      if (!request.result) {
+        failure = new Error("لم نعثر على هذه الخطوة.");
+        return;
+      }
+      updatedStep = { ...request.result, title };
+      store.put(updatedStep);
+    };
+    request.onerror = () => { failure = request.error; };
 
-    const updatedStep = { ...step, title };
-    store.put(updatedStep);
     await completed;
+    if (failure) throw failure;
     return updatedStep;
   } finally {
     db.close();
