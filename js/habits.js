@@ -222,7 +222,7 @@ export async function restoreHabit(habitId) {
     ]);
 
     if (!habit) {
-      transaction.abort();
+      await completed;
       throw new Error("لم نعثر على هذه العادة.");
     }
 
@@ -268,7 +268,7 @@ export async function deleteHabitPermanently(habitId) {
     const habit = await requestValue(habitsStore.get(habitId));
 
     if (!habit) {
-      transaction.abort();
+      await completed;
       throw new Error("لم نعثر على هذه العادة.");
     }
 
