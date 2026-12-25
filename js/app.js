@@ -21,6 +21,7 @@ const habitForm = document.querySelector("#habit-form");
 const formTitle = document.querySelector("#form-title");
 const titleInput = document.querySelector("#habit-title");
 const descriptionInput = document.querySelector("#habit-description");
+const colorInput = document.querySelector("#habit-color");
 const saveButton = document.querySelector("#save-habit-button");
 const addButton = document.querySelector("#add-habit-button");
 const activeTab = document.querySelector("#active-tab");
@@ -321,6 +322,8 @@ function openForm(habit = null) {
   saveButton.textContent = habit ? "حفظ التعديلات" : "حفظ العادة";
   titleInput.value = habit?.title ?? "";
   descriptionInput.value = habit?.description ?? "";
+  colorInput.value = habit?.color ?? "#78936f";
+  colorInput.value = habit?.color ?? "#78936f";
   formPanel.hidden = false;
   titleInput.focus();
   formPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -366,6 +369,7 @@ async function handleFormSubmit(event) {
     const data = {
       title: titleInput.value,
       description: descriptionInput.value,
+      color: colorInput.value,
     };
 
     if (editingHabitId) {
