@@ -67,7 +67,7 @@ function validateBackup(backup) {
     !Number.isFinite(Number(settingsRecords[0].capacity)) ||
     Number(settingsRecords[0].capacity) < 1 ||
     typeof settingsRecords[0].dayEndTime !== "string" ||
-    !/^([01]\\d|2[0-3]):[0-5]\\d$/.test(settingsRecords[0].dayEndTime)
+    !/^([01]\d|2[0-3]):[0-5]\d$/.test(settingsRecords[0].dayEndTime)
   ) {
     throw new Error("إعدادات النسخة الاحتياطية غير صالحة أو غير مكتملة.");
   }
