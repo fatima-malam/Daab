@@ -47,6 +47,33 @@
       <div id="habit-list" class="habit-list"></div>
     </section>
 
+    <section class="settings-section" aria-labelledby="settings-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="settings-title">الإعدادات والنسخ الاحتياطي</h2>
+          <p class="section-description">اضبطي نهاية يومك واحتفظي بنسخة من بياناتك.</p>
+        </div>
+      </div>
+      <div class="settings-panel">
+        <label for="day-end-time">وقت نهاية اليوم</label>
+        <div class="settings-time-row">
+          <input id="day-end-time" type="time" value="00:00">
+          <button class="button button-primary" id="save-settings-button" type="button">حفظ الإعدادات</button>
+        </div>
+        <p class="settings-help">الوقت من منتصف الليل حتى وقت نهاية اليوم يُحسب ضمن اليوم السابق.</p>
+      </div>
+      <div class="backup-panel">
+        <h3>النسخ الاحتياطي</h3>
+        <p>يشمل جميع العادات والخطوات والسجلات والتقييمات والإعدادات.</p>
+        <div class="form-actions">
+          <button class="button button-quiet" id="export-backup-button" type="button">تصدير نسخة احتياطية</button>
+          <button class="button button-quiet" id="import-backup-button" type="button">استيراد نسخة احتياطية</button>
+          <input id="backup-file-input" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p class="settings-help">الاستيراد يستبدل جميع البيانات الحالية بالكامل ولا يمكن التراجع عنه.</p>
+      </div>
+    </section>
+
     <section class="history-section" aria-labelledby="history-title">
       <div class="section-heading">
         <div>
