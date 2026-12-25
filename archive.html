@@ -15,6 +15,7 @@
       <p class="tagline">أرشيف إنجازاتك، يومًا بعد يوم.</p>
     </header>
     <section class="calendar-section archive-calendar-section" aria-labelledby="archive-title">
+      <p class="archive-back-link archive-back-link-top"><a class="text-link" href="index.html">← العودة إلى الصفحة الرئيسية</a></p>
       <div class="calendar-heading archive-heading">
         <div>
           <h2 id="archive-title">أرشيف التقويم</h2>
@@ -25,11 +26,10 @@
           <select id="archive-year-select"></select>
         </label>
       </div>
+      <div id="archive-habit-legend" class="archive-habit-legend" aria-label="ألوان العادات"></div>
       <div id="archive-calendar" class="archive-calendar-grid" aria-label="تقويم السنة المختارة"></div>
-      <section id="archive-day-panel" class="day-habits-panel" hidden aria-live="polite"></section>
       <p id="archive-status" class="status-message" role="status" aria-live="polite"></p>
     </section>
-    <p class="archive-back-link"><a class="text-link" href="index.html">← العودة إلى الصفحة الرئيسية</a></p>
     <footer class="page-footer">دأب · عادات تنمو على مهل</footer>
   </main>
   <script type="module" src="js/archive.js"></script>
