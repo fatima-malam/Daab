@@ -186,6 +186,7 @@ calendarRoot.addEventListener("click", async event => {
   const maxDate = logicalDateKey(new Date(), settings?.dayEndTime || "00:00");
   await openDayPanel(day.dataset.date, habits, maxDate);
   await renderCalendar(day.dataset.date);
+  document.dispatchEvent(new CustomEvent("daab:calendar-updated", { detail: { date: day.dataset.date } }));
 });
 
 
