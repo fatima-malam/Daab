@@ -94,8 +94,12 @@ async function renderHabit(habit, completed) {
   const steps = await getStepsForHabit(habit.id);
   const results = await getRecordsByIndex("monthlyResults", "by-habit", habit.id);
   const usedCycleIds = new Set(steps.map((step) => step.cycleId).filter(Boolean));
+  const currentStep = steps.find((step) => step.isCurrent);
   const hasUnusedPassedCycle = results.some(
-    (result) => result.passed && !usedCycleIds.has(result.cycleId),
+    (result) =>
+      result.passed &&
+      !usedCycleIds.has(result.cycleId) &&
+      result.evaluatedAt > (currentStep?.createdAt ?? ""),
   );
 
   const stepSection = document.createElement("section");
