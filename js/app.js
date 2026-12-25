@@ -427,6 +427,11 @@ async function handleHabitAction(event) {
         break;
       }
       case "toggle-log": {
+        const settings = await getSettings();
+        const latestAllowedDate = logicalDateKey(new Date(), settings?.dayEndTime || "00:00");
+        if (selectedDate > latestAllowedDate) {
+          throw new Error("لا يمكن تسجيل إنجاز ليوم لم يحن بعد. يمكنك التسجيل لليوم الحالي أو لأي يوم سابق.");
+        }
         const existingLog = await getDailyLog(habitId, selectedDate);
         await setDailyLog(habitId, selectedDate, !existingLog);
         showStatus(existingLog
@@ -506,6 +511,7 @@ async function handleSaveSettings() {
     await saveSettings({ ...settings, dayEndTime: dayEndTimeInput.value });
     selectedDate = logicalDateKey(new Date(), dayEndTimeInput.value);
     logDateInput.value = selectedDate;
+    await updateLogDateLimit();
     await renderHabits();
     showStatus("تم حفظ الإعدادات وتحديث تاريخ تسجيل الإنجاز.");
   } catch (error) {
@@ -567,8 +573,18 @@ async function handleImportBackup(event) {
 }
 
 logDateInput.value = selectedDate;
-logDateInput.addEventListener("change", () => {
+async function updateLogDateLimit() {
+  const settings = await getSettings();
+  logDateInput.max = logicalDateKey(new Date(), settings?.dayEndTime || "00:00");
+}
+logDateInput.addEventListener("change", async () => {
   if (!logDateInput.value) return;
+  await updateLogDateLimit();
+  if (logDateInput.value > logDateInput.max) {
+    logDateInput.value = selectedDate;
+    showStatus("لا يمكن اختيار يوم في المستقبل. التسجيل متاح لليوم الحالي والأيام السابقة فقط.", true);
+    return;
+  }
   selectedDate = logDateInput.value;
   showStatus();
   renderHabits();
@@ -594,6 +610,7 @@ try {
   await loadSettingsIntoForm();
   selectedDate = logicalDateKey(new Date(), dayEndTimeInput.value);
   logDateInput.value = selectedDate;
+  await updateLogDateLimit();
   await renderHabits();
   await renderMonthlyHistory();
   if (monthlyEvaluation.evaluatedCount > 0) {
