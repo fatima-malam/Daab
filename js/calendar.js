@@ -1,6 +1,6 @@
 import { getHabits } from "./habits.js";
 import { getDailyLogsForDate, setDailyLog } from "./logs.js";
-import { getSettings } from "./database.js";
+import { getSettings, getAllRecords } from "./database.js";
 
 const calendarRoot = document.querySelector("#year-calendar");
 const yearLabel = document.querySelector("#calendar-year");
@@ -129,9 +129,6 @@ async function renderCalendar(selectedDate = null) {
   yearLabel.textContent = String(year);
   calendarRoot.replaceChildren();
 
-  const logs = await Promise.all(
-    Array.from({ length: 12 }, (_, month) => getDailyLogsForDate)
-  );
   const logsByDate = new Map();
   const first = new Date(year, 0, 1);
   const last = new Date(year, 11, 31);
@@ -139,8 +136,13 @@ async function renderCalendar(selectedDate = null) {
   for (let cursor = new Date(first); cursor <= last; cursor.setDate(cursor.getDate() + 1)) {
     allDates.push(dateKey(cursor));
   }
-  const allLogs = await Promise.all(allDates.map(key => getDailyLogsForDate(key)));
-  allDates.forEach((key, index) => logsByDate.set(key, new Set(allLogs[index].map(log => log.habitId))));
+  const allLogs = await getAllRecords("dailyLogs");
+  for (const log of allLogs) {
+    if (log.date >= `${year}-01-01` && log.date <= `${year}-12-31`) {
+      if (!logsByDate.has(log.date)) logsByDate.set(log.date, new Set());
+      logsByDate.get(log.date).add(log.habitId);
+    }
+  }
 
   for (let month = 0; month < 12; month++) {
     const card = document.createElement("section");
@@ -186,5 +188,5 @@ calendarRoot.addEventListener("click", async event => {
   await renderCalendar(day.dataset.date);
 });
 
-document.addEventListener("daab:calendar-updated", () => {});
+
 await renderCalendar();
