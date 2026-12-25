@@ -1,7 +1,8 @@
-import { DB_NAME, openDatabase } from "./database.js";
+import { openDatabase } from "./database.js";
 
 function makeId() {
-  return crypto.randomUUID();
+  if (crypto.randomUUID) return crypto.randomUUID();
+  return `habit-${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
 
 function localDateKey(date = new Date()) {
@@ -180,7 +181,7 @@ export async function archiveHabit(habitId) {
     const habit = await requestValue(store.get(habitId));
 
     if (!habit) {
-      transaction.abort();
+      await completed;
       throw new Error("لم نعثر على هذه العادة.");
     }
 
