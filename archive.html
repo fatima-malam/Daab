@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>أرشيف التقويم · دأب</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="page-header">
+      <div class="brand-mark" aria-hidden="true">د</div>
+      <h1>دأب</h1>
+      <p class="tagline">أرشيف إنجازاتك، يومًا بعد يوم.</p>
+    </header>
+    <section class="calendar-section archive-calendar-section" aria-labelledby="archive-title">
+      <div class="calendar-heading archive-heading">
+        <div>
+          <h2 id="archive-title">أرشيف التقويم</h2>
+          <p>راجعي إنجازات عاداتك في السنوات السابقة والحالية.</p>
+        </div>
+        <label class="archive-year-control" for="archive-year-select">
+          <span>السنة</span>
+          <select id="archive-year-select"></select>
+        </label>
+      </div>
+      <div id="archive-calendar" class="archive-calendar-grid" aria-label="تقويم السنة المختارة"></div>
+      <section id="archive-day-panel" class="day-habits-panel" hidden aria-live="polite"></section>
+      <p id="archive-status" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+    <p class="archive-back-link"><a class="text-link" href="index.html">← العودة إلى الصفحة الرئيسية</a></p>
+    <footer class="page-footer">دأب · عادات تنمو على مهل</footer>
+  </main>
+  <script type="module" src="js/archive.js"></script>
+</body>
+</html>
