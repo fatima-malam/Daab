@@ -115,7 +115,11 @@ function renderCalendar(year) {
       const dots=document.createElement("span");
       dots.className="day-dots";
       dots.setAttribute("aria-hidden","true");
-      for(const habit of habits){
+      const habitsOnDate = habits.filter(habit =>
+        (!habit.startedOn || habit.startedOn <= key) &&
+        (!habit.archivedAt || habit.archivedAt.slice(0,10) >= key)
+      );
+      for(const habit of habitsOnDate){
         const dot=document.createElement("i");
         dot.className=(logsByDate.get(key)||new Set()).has(habit.id)?"habit-dot is-done":"habit-dot";
         dot.style.setProperty("--habit-color",habit.color||"#78936f");
