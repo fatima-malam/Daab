@@ -591,6 +591,9 @@ try {
   await initializeDatabase();
   console.info(`Daab database initialized: ${DB_NAME}`);
   const monthlyEvaluation = await evaluateClosedMonths();
+  await loadSettingsIntoForm();
+  selectedDate = logicalDateKey(new Date(), dayEndTimeInput.value);
+  logDateInput.value = selectedDate;
   await renderHabits();
   await renderMonthlyHistory();
   if (monthlyEvaluation.evaluatedCount > 0) {
