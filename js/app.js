@@ -1,4 +1,4 @@
-import { DB_NAME, initializeDatabase, getSettings } from "./database.js";
+import { DB_NAME, initializeDatabase, getSettings, getAllRecords } from "./database.js";
 import { evaluateClosedMonths } from "./monthly.js";
 import { getDailyLogsForDate, getDailyLog, setDailyLog } from "./logs.js";
 import {
@@ -131,6 +131,100 @@ async function renderCapacity() {
   capacityFill.style.width = `${capacity ? Math.min(100, (used / capacity) * 100) : 0}%`;
 }
 
+async function renderMonthlyHistory() {
+  const historyList = document.querySelector("#monthly-history-list");
+  historyList.replaceChildren();
+
+  try {
+    const [cycles, results, habits] = await Promise.all([
+      getAllRecords("monthlyCycles"),
+      getAllRecords("monthlyResults"),
+      getHabits({ status: "all" }),
+    ]);
+
+    if (!cycles.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      const message = document.createElement("p");
+      message.textContent = "لم يُجرَ أي تقييم شهري بعد. سيظهر أول تقييم هنا بعد إغلاق أول شهر مؤهل.";
+      empty.append(message);
+      historyList.append(empty);
+      return;
+    }
+
+    const habitsById = new Map(habits.map((habit) => [habit.id, habit]));
+    cycles.sort((a, b) => b.year - a.year || b.month - a.month);
+
+    for (const cycle of cycles) {
+      const card = document.createElement("article");
+      card.className = "history-card";
+
+      const heading = document.createElement("div");
+      heading.className = "history-card-heading";
+
+      const title = document.createElement("h3");
+      title.textContent = new Intl.DateTimeFormat("ar", {
+        year: "numeric",
+        month: "long",
+      }).format(new Date(cycle.year, cycle.month - 1, 1));
+
+      const outcome = document.createElement("span");
+      outcome.className = cycle.allPassed ? "history-outcome is-passed" : "history-outcome";
+      outcome.textContent = cycle.allPassed ? "اجتازت العادات التقييم" : "لم تجتز جميع العادات التقييم";
+      heading.append(title, outcome);
+      card.append(heading);
+
+      const capacity = document.createElement("p");
+      capacity.className = "history-capacity";
+      capacity.textContent = cycle.capacityAfter > cycle.capacityBefore
+        ? `زادت السعة من ${cycle.capacityBefore} إلى ${cycle.capacityAfter} عادات.`
+        : `لم تتغير السعة: ${cycle.capacityAfter} عادات.`;
+      card.append(capacity);
+
+      const cycleResults = results
+        .filter((result) => result.cycleId === cycle.id)
+        .sort((a, b) => {
+          const nameA = habitsById.get(a.habitId)?.title ?? "";
+          const nameB = habitsById.get(b.habitId)?.title ?? "";
+          return nameA.localeCompare(nameB, "ar");
+        });
+
+      if (cycleResults.length) {
+        const list = document.createElement("ul");
+        list.className = "history-results";
+
+        for (const result of cycleResults) {
+          const item = document.createElement("li");
+          const habitName = document.createElement("span");
+          habitName.textContent = habitsById.get(result.habitId)?.title ?? "عادة محذوفة";
+          const details = document.createElement("span");
+          details.className = "history-result-details";
+          details.textContent = `${result.completedDays} من ${result.requiredDays} يومًا`;
+          const status = document.createElement("strong");
+          status.className = result.passed ? "is-passed" : "is-not-passed";
+          status.textContent = result.passed ? "اجتازت" : "لم تجتز";
+          item.append(habitName, details, status);
+          list.append(item);
+        }
+
+        card.append(list);
+      } else {
+        const noResults = document.createElement("p");
+        noResults.className = "history-capacity";
+        noResults.textContent = "لا توجد نتائج عادات محفوظة لهذا الشهر.";
+        card.append(noResults);
+      }
+
+      historyList.append(card);
+    }
+  } catch (error) {
+    const message = document.createElement("p");
+    message.className = "status-message is-error";
+    message.textContent = error.message || "تعذر تحميل سجل التقييمات.";
+    historyList.append(message);
+  }
+}
+
 async function renderHabits() {
   habitList.replaceChildren();
 
@@ -220,6 +314,7 @@ async function handleFormSubmit(event) {
 
     closeForm();
     await renderHabits();
+    await renderMonthlyHistory();
   } catch (error) {
     showStatus(error.message || "تعذر حفظ العادة.", true);
   } finally {
@@ -276,6 +371,7 @@ async function handleHabitAction(event) {
           await deleteHabitPermanently(habitId);
           showStatus("حُذفت العادة وبياناتها نهائيًا.");
           await renderHabits();
+          await renderMonthlyHistory();
         }
         break;
     }
@@ -322,6 +418,7 @@ try {
   console.info(`Daab database initialized: ${DB_NAME}`);
   const monthlyEvaluation = await evaluateClosedMonths();
   await renderHabits();
+  await renderMonthlyHistory();
   if (monthlyEvaluation.evaluatedCount > 0) {
     showStatus("اكتمل التقييم الشهري للعادات. يمكنك مراجعة سعتك الحالية.");
   }
