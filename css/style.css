@@ -507,3 +507,58 @@ textarea {
 .step-actions {
   margin-top: .65rem;
 }
+
+
+.settings-section {
+  margin-top: 2.25rem;
+}
+
+.settings-panel,
+.backup-panel {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #e5e0d6;
+  border-radius: 13px;
+  background: #fffefa;
+}
+
+.settings-panel label,
+.backup-panel h3 {
+  display: block;
+  margin: 0 0 .55rem;
+  font-size: .92rem;
+  font-weight: 700;
+}
+
+.settings-time-row {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+.settings-time-row input {
+  width: auto;
+  min-width: 130px;
+}
+
+.settings-help,
+.backup-panel p {
+  margin: .55rem 0 0;
+  color: #777366;
+  font-size: .82rem;
+}
+
+.backup-panel .form-actions {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 520px) {
+  .settings-time-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .settings-time-row input {
+    width: 100%;
+  }
+}
