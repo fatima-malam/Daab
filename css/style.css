@@ -452,3 +452,58 @@ textarea {
     flex-direction: column;
   }
 }
+
+
+.habit-steps {
+  margin-top: 1rem;
+  padding-top: .85rem;
+  border-top: 1px solid #eeeae2;
+}
+
+.habit-steps h4 {
+  margin: 0 0 .55rem;
+  font-size: .9rem;
+}
+
+.steps-empty {
+  margin: 0;
+  color: #777366;
+  font-size: .82rem;
+}
+
+.steps-list {
+  display: grid;
+  gap: .5rem;
+  margin: 0;
+  padding-inline-start: 1.35rem;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem .65rem;
+  font-size: .86rem;
+}
+
+.step-item > span {
+  overflow-wrap: anywhere;
+}
+
+.step-item.is-current > span {
+  color: #394733;
+  font-weight: 700;
+}
+
+.current-step-label {
+  padding: .1rem .45rem;
+  border-radius: 5px;
+  background: #e8ede4;
+  color: #48583f;
+  font-size: .72rem;
+  font-weight: 600;
+}
+
+.step-actions {
+  margin-top: .65rem;
+}
