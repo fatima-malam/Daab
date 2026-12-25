@@ -1,4 +1,5 @@
 import { DB_NAME, initializeDatabase, getSettings } from "./database.js";
+import { getDailyLogsForDate, getDailyLog, setDailyLog } from "./logs.js";
 import {
   createHabit,
   getHabits,
@@ -24,6 +25,14 @@ const archivedTab = document.querySelector("#archived-tab");
 
 let currentView = "active";
 let editingHabitId = null;
+let selectedDate = localDateKey();
+
+function localDateKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
 
 function showStatus(message = "", isError = false) {
   statusElement.textContent = message;
@@ -49,7 +58,7 @@ function formatDate(dateString) {
   }).format(date);
 }
 
-function renderHabit(habit) {
+function renderHabit(habit, completed) {
   const card = document.createElement("article");
   card.className = "habit-card";
   card.dataset.habitId = habit.id;
@@ -114,6 +123,8 @@ async function renderHabits() {
 
   try {
     const habits = await getHabits({ status: currentView });
+    const dayLogs = await getDailyLogsForDate(selectedDate);
+    const completedHabitIds = new Set(dayLogs.map((log) => log.habitId));
     if (!habits.length) {
       const empty = document.createElement("div");
       empty.className = "empty-state";
@@ -125,7 +136,7 @@ async function renderHabits() {
       empty.append(message);
       habitList.append(empty);
     } else {
-      for (const habit of habits) habitList.append(renderHabit(habit));
+      for (const habit of habits) habitList.append(renderHabit(habit, completedHabitIds.has(habit.id)));
     }
     await renderCapacity();
   } catch (error) {
@@ -215,6 +226,15 @@ async function handleHabitAction(event) {
 
   try {
     switch (button.dataset.action) {
+      case "toggle-log": {
+        const existingLog = await getDailyLog(habitId, selectedDate);
+        await setDailyLog(habitId, selectedDate, !existingLog);
+        showStatus(existingLog
+          ? "تم إلغاء تسجيل إنجاز هذا اليوم."
+          : "سُجّل إنجاز العادة لهذا اليوم.");
+        await renderHabits();
+        break;
+      }
       case "edit": {
         const habit = (await getHabits({ status: "active" })).find(
           (item) => item.id === habitId,
@@ -265,6 +285,16 @@ function switchView(view) {
   showStatus();
   renderHabits();
 }
+
+const logDateInput = document.querySelector("#log-date");
+
+logDateInput.value = selectedDate;
+logDateInput.addEventListener("change", () => {
+  if (!logDateInput.value) return;
+  selectedDate = logDateInput.value;
+  showStatus();
+  renderHabits();
+});
 
 addButton.addEventListener("click", handleAddHabitClick);
 document.querySelector("#close-form-button").addEventListener("click", closeForm);
