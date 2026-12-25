@@ -138,9 +138,9 @@ async function renderHabit(habit, completed) {
 
   const stepActions = document.createElement("div");
   stepActions.className = "step-actions";
-  if (!steps.length) {
+  if (!steps.length && habit.status === "active") {
     stepActions.append(makeButton("إضافة الخطوة الأولى", "add-first-step"));
-  } else if (hasUnusedPassedCycle && habit.status === "active") {
+  } else if (steps.length && hasUnusedPassedCycle && habit.status === "active") {
     stepActions.append(makeButton("إضافة خطوة تالية", "add-next-step"));
   }
   if (stepActions.childElementCount) stepSection.append(stepActions);
