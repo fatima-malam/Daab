@@ -99,9 +99,16 @@ export async function addNextStep(habitId, value) {
       throw new Error("أضيفي الخطوة الأولى أولًا؛ وهي اختيارية ويمكن إضافتها في أي وقت.");
     }
 
+    const currentStep = steps.find((step) => step.isCurrent);
+    const currentStepCreatedAt = currentStep?.createdAt ?? "";
     const usedCycleIds = new Set(steps.map((step) => step.cycleId).filter(Boolean));
     const availableResult = results
-      .filter((result) => result.passed && !usedCycleIds.has(result.cycleId))
+      .filter(
+        (result) =>
+          result.passed &&
+          !usedCycleIds.has(result.cycleId) &&
+          result.evaluatedAt > currentStepCreatedAt,
+      )
       .sort((a, b) => a.year - b.year || a.month - b.month)[0];
 
     if (!availableResult) {
