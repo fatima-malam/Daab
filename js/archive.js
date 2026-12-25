@@ -89,13 +89,16 @@ function renderCalendar(year) {
         (!habit.startedOn || habit.startedOn <= key) &&
         (!habit.archivedAt || habit.archivedAt.slice(0,10) >= key)
       );
+      const completedIds = logsByDate.get(key) || new Set();
       for(const habit of habitsOnDate){
+        if (!completedIds.has(habit.id)) continue;
         const dot=document.createElement("i");
-        dot.className=(logsByDate.get(key)||new Set()).has(habit.id)?"habit-dot is-done":"habit-dot";
+        dot.className="habit-dot is-done";
         dot.style.setProperty("--habit-color",habit.color||"#78936f");
         dots.append(dot);
       }
-      const completed=(logsByDate.get(key)||new Set()).size;
+      button.append(dots);
+      const completed=completedIds.size;
       button.setAttribute("aria-label", `${day}، ${completed} إنجازات`);
       grid.append(button);
     }
