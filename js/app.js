@@ -1,6 +1,8 @@
 import { DB_NAME, initializeDatabase, getSettings, getAllRecords } from "./database.js";
 import { evaluateClosedMonths } from "./monthly.js";
 import { getDailyLogsForDate, getDailyLog, setDailyLog } from "./logs.js";
+import { getStepsForHabit, createInitialStep, addNextStep, updateStep } from "./steps.js";
+import { getRecordsByIndex } from "./database.js";
 import {
   createHabit,
   getHabits,
@@ -59,7 +61,7 @@ function formatDate(dateString) {
   }).format(date);
 }
 
-function renderHabit(habit, completed) {
+async function renderHabit(habit, completed) {
   const card = document.createElement("article");
   card.className = "habit-card";
   card.dataset.habitId = habit.id;
@@ -88,6 +90,57 @@ function renderHabit(habit, completed) {
   details.append(meta);
   top.append(details);
   card.append(top);
+
+  const steps = await getStepsForHabit(habit.id);
+  const results = await getRecordsByIndex("monthlyResults", "by-habit", habit.id);
+  const usedCycleIds = new Set(steps.map((step) => step.cycleId).filter(Boolean));
+  const hasUnusedPassedCycle = results.some(
+    (result) => result.passed && !usedCycleIds.has(result.cycleId),
+  );
+
+  const stepSection = document.createElement("section");
+  stepSection.className = "habit-steps";
+  const stepHeading = document.createElement("h4");
+  stepHeading.textContent = "خطوات العادة";
+  stepSection.append(stepHeading);
+
+  if (!steps.length) {
+    const emptySteps = document.createElement("p");
+    emptySteps.className = "steps-empty";
+    emptySteps.textContent = "لم تُحدّد خطوة بعد. يمكنك متابعة العادة مباشرة أو إضافة خطوة اختيارية.";
+    stepSection.append(emptySteps);
+  } else {
+    const stepList = document.createElement("ol");
+    stepList.className = "steps-list";
+    for (const step of steps) {
+      const item = document.createElement("li");
+      item.className = step.isCurrent ? "step-item is-current" : "step-item";
+      const stepTitle = document.createElement("span");
+      stepTitle.textContent = step.title;
+      item.append(stepTitle);
+      if (step.isCurrent) {
+        const currentLabel = document.createElement("strong");
+        currentLabel.className = "current-step-label";
+        currentLabel.textContent = "الخطوة الحالية";
+        item.append(currentLabel);
+      }
+      const editStepButton = makeButton("تعديل", "edit-step");
+      editStepButton.dataset.stepId = step.id;
+      item.append(editStepButton);
+      stepList.append(item);
+    }
+    stepSection.append(stepList);
+  }
+
+  const stepActions = document.createElement("div");
+  stepActions.className = "step-actions";
+  if (!steps.length) {
+    stepActions.append(makeButton("إضافة الخطوة الأولى", "add-first-step"));
+  } else if (hasUnusedPassedCycle && habit.status === "active") {
+    stepActions.append(makeButton("إضافة خطوة تالية", "add-next-step"));
+  }
+  if (stepActions.childElementCount) stepSection.append(stepActions);
+  card.append(stepSection);
 
   const actions = document.createElement("div");
   actions.className = "habit-actions";
@@ -243,7 +296,9 @@ async function renderHabits() {
       empty.append(message);
       habitList.append(empty);
     } else {
-      for (const habit of habits) habitList.append(renderHabit(habit, completedHabitIds.has(habit.id)));
+      for (const habit of habits) {
+        habitList.append(await renderHabit(habit, completedHabitIds.has(habit.id)));
+      }
     }
     await renderCapacity();
   } catch (error) {
@@ -334,6 +389,34 @@ async function handleHabitAction(event) {
 
   try {
     switch (button.dataset.action) {
+      case "add-first-step":
+      case "add-next-step": {
+        const title = window.prompt(
+          button.dataset.action === "add-first-step" ? "اكتبي الخطوة الأولى:" : "اكتبي الخطوة التالية:",
+        );
+        if (title === null) break;
+        if (button.dataset.action === "add-first-step") {
+          await createInitialStep(habitId, title);
+          showStatus("أُضيفت الخطوة الأولى.");
+        } else {
+          await addNextStep(habitId, title);
+          showStatus("أُضيفت الخطوة التالية وأصبحت هي الحالية.");
+        }
+        await renderHabits();
+        break;
+      }
+      case "edit-step": {
+        const stepId = button.dataset.stepId;
+        const steps = await getStepsForHabit(habitId);
+        const step = steps.find((item) => item.id === stepId);
+        if (!step) throw new Error("لم نعثر على هذه الخطوة.");
+        const title = window.prompt("عدّلي نص الخطوة:", step.title);
+        if (title === null) break;
+        await updateStep(stepId, title);
+        showStatus("تم تحديث نص الخطوة مع الاحتفاظ بتاريخ إنشائها.");
+        await renderHabits();
+        break;
+      }
       case "toggle-log": {
         const existingLog = await getDailyLog(habitId, selectedDate);
         await setDailyLog(habitId, selectedDate, !existingLog);
