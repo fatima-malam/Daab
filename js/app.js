@@ -1,13 +1,12 @@
-import { DB_NAME, openDatabase } from "./database.js";
+import { DB_NAME, initializeDatabase } from "./database.js";
 
 const status = document.querySelector("#status");
 
 try {
-  const db = await openDatabase();
-  status.textContent = "قاعدة البيانات جاهزة.";
-  console.info(`Daab database opened: ${DB_NAME}`);
-  db.close();
+  const settings = await initializeDatabase();
+  status.textContent = `قاعدة البيانات جاهزة. السعة الحالية: ${settings.capacity}.`;
+  console.info(`Daab database initialized: ${DB_NAME}`, settings);
 } catch (error) {
-  status.textContent = "تعذر فتح قاعدة البيانات المحلية.";
+  status.textContent = "تعذر تهيئة قاعدة البيانات المحلية.";
   console.error("Daab database error:", error);
 }
