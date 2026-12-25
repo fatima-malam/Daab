@@ -30,7 +30,7 @@ export function openDatabase() {
         }
       }
 
-      // Indexes are added in version 2. Existing records are preserved.
+      // Version 2 adds indexes without deleting existing records.
       const habits = transaction.objectStore("habits");
       ensureIndex(habits, "by-status", "status");
       ensureIndex(habits, "by-created-at", "createdAt");
@@ -108,11 +108,9 @@ async function runRequest(storeName, mode, createRequest) {
     const transaction = db.transaction(storeName, mode);
     const completed = transactionComplete(transaction);
     const request = createRequest(transaction.objectStore(storeName));
-    const result = await requestResult(request);
-    await completed;
+    const resultPromise = requestResult(request);
+    const [result] = await Promise.all([resultPromise, completed]);
     return result;
-  } catch (error) {
-    throw error;
   } finally {
     db.close();
   }
@@ -151,10 +149,10 @@ export async function initializeDatabase() {
     const transaction = db.transaction("settings", "readwrite");
     const completed = transactionComplete(transaction);
     const store = transaction.objectStore("settings");
-    const existing = await requestResult(store.get("app"));
+    const existingPromise = requestResult(store.get("app"));
+    const [existing] = await Promise.all([existingPromise, completed]);
 
     if (existing) {
-      await completed;
       return existing;
     }
 
@@ -166,8 +164,12 @@ export async function initializeDatabase() {
       createdAt: new Date().toISOString(),
     };
 
-    await requestResult(store.add(defaults));
-    await completed;
+    const addTransaction = db.transaction("settings", "readwrite");
+    const addCompleted = transactionComplete(addTransaction);
+    const addPromise = requestResult(
+      addTransaction.objectStore("settings").add(defaults),
+    );
+    await Promise.all([addPromise, addCompleted]);
     return defaults;
   } finally {
     db.close();
