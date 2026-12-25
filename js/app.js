@@ -1,8 +1,7 @@
-import { DB_NAME, initializeDatabase, getSettings, getAllRecords } from "./database.js";
+import { DB_NAME, initializeDatabase, getSettings, getAllRecords, getRecordsByIndex } from "./database.js";
 import { evaluateClosedMonths } from "./monthly.js";
 import { getDailyLogsForDate, getDailyLog, setDailyLog } from "./logs.js";
 import { getStepsForHabit, createInitialStep, addNextStep, updateStep } from "./steps.js";
-import { getRecordsByIndex } from "./database.js";
 import {
   createHabit,
   getHabits,
@@ -94,12 +93,8 @@ async function renderHabit(habit, completed) {
   const steps = await getStepsForHabit(habit.id);
   const results = await getRecordsByIndex("monthlyResults", "by-habit", habit.id);
   const usedCycleIds = new Set(steps.map((step) => step.cycleId).filter(Boolean));
-  const currentStep = steps.find((step) => step.isCurrent);
   const hasUnusedPassedCycle = results.some(
-    (result) =>
-      result.passed &&
-      !usedCycleIds.has(result.cycleId) &&
-      result.evaluatedAt > (currentStep?.createdAt ?? ""),
+    (result) => result.passed && !usedCycleIds.has(result.cycleId),
   );
 
   const stepSection = document.createElement("section");
