@@ -9,7 +9,8 @@ function monthStartKey(year, month) {
 }
 
 function monthEndKey(year, month) {
-  return new Date(year, month, 0).toISOString().slice(0, 10);
+  const lastDay = new Date(year, month, 0).getDate();
+  return `${monthKey(year, month)}-${String(lastDay).padStart(2, "0")}`;
 }
 
 function previousMonth(date = new Date()) {
@@ -29,6 +30,8 @@ function monthBeforeOrEqual(a, b) {
 function evaluateOneMonth(year, month) {
   return new Promise(async (resolve, reject) => {
     let db;
+    let didEvaluate = false;
+    let capacityIncreased = false;
 
     try {
       db = await openDatabase();
@@ -39,7 +42,7 @@ function evaluateOneMonth(year, month) {
 
       transaction.oncomplete = () => {
         db.close();
-        resolve({ evaluated: true });
+        resolve({ evaluated: didEvaluate, capacityIncreased });
       };
       transaction.onabort = () => {
         db.close();
@@ -103,6 +106,7 @@ function evaluateOneMonth(year, month) {
               };
               const capacityBefore = Number(settings.capacity ?? 1);
               const capacityAfter = capacityBefore + (allPassed ? 1 : 0);
+              capacityIncreased = allPassed;
 
               for (const result of monthlyResults) {
                 transaction.objectStore("monthlyResults").put(result);
@@ -128,6 +132,7 @@ function evaluateOneMonth(year, month) {
                   updatedAt: new Date().toISOString(),
                 });
               }
+              didEvaluate = true;
             } catch (error) {
               try { transaction.abort(); } catch {}
               reject(error);
@@ -153,16 +158,17 @@ export async function evaluateClosedMonths(now = new Date()) {
 
   try {
     const transaction = db.transaction("habits", "readonly");
-    activeHabits = await new Promise((resolve, reject) => {
-      const request = transaction.objectStore("habits").index("by-status").getAll("active");
+    const completed = new Promise((resolve, reject) => {
+      transaction.oncomplete = resolve;
+      transaction.onabort = () => reject(transaction.error || new Error("تعذر قراءة العادات."));
+      transaction.onerror = () => reject(transaction.error || new Error("تعذر قراءة العادات."));
+    });
+    const request = transaction.objectStore("habits").index("by-status").getAll("active");
+    const records = new Promise((resolve, reject) => {
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error);
     });
-    await new Promise((resolve, reject) => {
-      transaction.oncomplete = resolve;
-      transaction.onabort = () => reject(transaction.error);
-      transaction.onerror = () => reject(transaction.error);
-    });
+    [activeHabits] = await Promise.all([records, completed]);
   } finally {
     db.close();
   }
@@ -184,9 +190,8 @@ export async function evaluateClosedMonths(now = new Date()) {
 
   while (monthBeforeOrEqual(cursor, lastClosed)) {
     const result = await evaluateOneMonth(cursor.year, cursor.month);
-    if (result.evaluated) {
-      evaluatedCount += 1;
-    }
+    if (result.evaluated) evaluatedCount += 1;
+    if (result.capacityIncreased) capacityIncreases += 1;
     cursor = monthAfter(cursor.year, cursor.month);
   }
 
