@@ -1,12 +1,258 @@
-import { DB_NAME, initializeDatabase } from "./database.js";
+import { DB_NAME, initializeDatabase, getSettings } from "./database.js";
+import {
+  createHabit,
+  getHabits,
+  updateHabit,
+  archiveHabit,
+  restoreHabit,
+  deleteHabitPermanently,
+} from "./habits.js";
 
-const status = document.querySelector("#status");
+const statusElement = document.querySelector("#status");
+const habitList = document.querySelector("#habit-list");
+const capacitySummary = document.querySelector("#capacity-summary");
+const capacityFill = document.querySelector("#capacity-fill");
+const formPanel = document.querySelector("#habit-form-panel");
+const habitForm = document.querySelector("#habit-form");
+const formTitle = document.querySelector("#form-title");
+const titleInput = document.querySelector("#habit-title");
+const descriptionInput = document.querySelector("#habit-description");
+const saveButton = document.querySelector("#save-habit-button");
+const addButton = document.querySelector("#add-habit-button");
+const activeTab = document.querySelector("#active-tab");
+const archivedTab = document.querySelector("#archived-tab");
+
+let currentView = "active";
+let editingHabitId = null;
+
+function showStatus(message = "", isError = false) {
+  statusElement.textContent = message;
+  statusElement.classList.toggle("is-error", isError);
+}
+
+function makeButton(label, action, className = "small-button") {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = className;
+  button.textContent = label;
+  button.dataset.action = action;
+  return button;
+}
+
+function formatDate(dateString) {
+  if (!dateString) return "";
+  const date = new Date(`${dateString}T00:00:00`);
+  return new Intl.DateTimeFormat("ar", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(date);
+}
+
+function renderHabit(habit) {
+  const card = document.createElement("article");
+  card.className = "habit-card";
+  card.dataset.habitId = habit.id;
+
+  const top = document.createElement("div");
+  top.className = "habit-card-top";
+
+  const details = document.createElement("div");
+  const title = document.createElement("h3");
+  title.textContent = habit.title;
+  details.append(title);
+
+  if (habit.description) {
+    const description = document.createElement("p");
+    description.className = "habit-description";
+    description.textContent = habit.description;
+    details.append(description);
+  }
+
+  const meta = document.createElement("p");
+  meta.className = "habit-meta";
+  meta.textContent =
+    habit.status === "archived"
+      ? `مؤرشفة في ${new Intl.DateTimeFormat("ar", { dateStyle: "medium" }).format(new Date(habit.archivedAt))}`
+      : `بدأت في ${formatDate(habit.startedOn)} · يبدأ تقييمها من ${formatDate(habit.evaluationStartsOn)}`;
+  details.append(meta);
+  top.append(details);
+  card.append(top);
+
+  const actions = document.createElement("div");
+  actions.className = "habit-actions";
+
+  if (habit.status === "active") {
+    actions.append(
+      makeButton("تعديل", "edit"),
+      makeButton("أرشفة", "archive"),
+    );
+  } else {
+    actions.append(makeButton("استعادة", "restore"));
+  }
+
+  actions.append(makeButton("حذف نهائي", "delete", "small-button danger"));
+  card.append(actions);
+  return card;
+}
+
+async function renderCapacity() {
+  const [settings, activeHabits] = await Promise.all([
+    getSettings(),
+    getHabits({ status: "active" }),
+  ]);
+  const capacity = Number(settings?.capacity ?? 1);
+  const used = activeHabits.length;
+  const available = Math.max(0, capacity - used);
+
+  capacitySummary.textContent = `تستخدمين ${used} من ${capacity} · المتاح ${available}`;
+  capacityFill.style.width = `${capacity ? Math.min(100, (used / capacity) * 100) : 0}%`;
+}
+
+async function renderHabits() {
+  habitList.replaceChildren();
+
+  try {
+    const habits = await getHabits({ status: currentView });
+    if (!habits.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      const message = document.createElement("p");
+      message.textContent =
+        currentView === "active"
+          ? "لا توجد عادات نشطة بعد. يمكنك إضافة عادتك الأولى."
+          : "لا توجد عادات في الأرشيف.";
+      empty.append(message);
+      habitList.append(empty);
+    } else {
+      for (const habit of habits) habitList.append(renderHabit(habit));
+    }
+    await renderCapacity();
+  } catch (error) {
+    showStatus(error.message || "تعذر تحميل العادات.", true);
+  }
+}
+
+function openForm(habit = null) {
+  editingHabitId = habit?.id ?? null;
+  formTitle.textContent = habit ? "تعديل العادة" : "عادة جديدة";
+  saveButton.textContent = habit ? "حفظ التعديلات" : "حفظ العادة";
+  titleInput.value = habit?.title ?? "";
+  descriptionInput.value = habit?.description ?? "";
+  formPanel.hidden = false;
+  titleInput.focus();
+  formPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function closeForm() {
+  formPanel.hidden = true;
+  habitForm.reset();
+  editingHabitId = null;
+}
+
+async function handleFormSubmit(event) {
+  event.preventDefault();
+  saveButton.disabled = true;
+
+  try {
+    const data = {
+      title: titleInput.value,
+      description: descriptionInput.value,
+    };
+
+    if (editingHabitId) {
+      await updateHabit(editingHabitId, data);
+      showStatus("تم تحديث العادة.");
+    } else {
+      await createHabit(data);
+      showStatus("أُضيفت العادة بنجاح.");
+    }
+
+    closeForm();
+    await renderHabits();
+  } catch (error) {
+    showStatus(error.message || "تعذر حفظ العادة.", true);
+  } finally {
+    saveButton.disabled = false;
+  }
+}
+
+async function handleHabitAction(event) {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+
+  const card = button.closest("[data-habit-id]");
+  const habitId = card?.dataset.habitId;
+  if (!habitId) return;
+
+  button.disabled = true;
+
+  try {
+    switch (button.dataset.action) {
+      case "edit": {
+        const habit = (await getHabits({ status: "active" })).find(
+          (item) => item.id === habitId,
+        );
+        if (habit) openForm(habit);
+        break;
+      }
+      case "archive":
+        if (window.confirm("هل تريدين أرشفة هذه العادة؟ سيبقى سجلها محفوظًا.")) {
+          await archiveHabit(habitId);
+          showStatus("نُقلت العادة إلى الأرشيف.");
+          await renderHabits();
+        }
+        break;
+      case "restore":
+        await restoreHabit(habitId);
+        showStatus("تمت استعادة العادة.");
+        await renderHabits();
+        break;
+      case "delete":
+        if (
+          window.confirm(
+            "حذف نهائي: ستُحذف العادة وكل سجلاتها وخطواتها ونتائجها المرتبطة. لا يمكن التراجع عن ذلك. هل تريدين المتابعة؟",
+          )
+        ) {
+          await deleteHabitPermanently(habitId);
+          showStatus("حُذفت العادة وبياناتها نهائيًا.");
+          await renderHabits();
+        }
+        break;
+    }
+  } catch (error) {
+    showStatus(error.message || "تعذر تنفيذ العملية.", true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function switchView(view) {
+  currentView = view;
+  const active = view === "active";
+  activeTab.classList.toggle("is-active", active);
+  archivedTab.classList.toggle("is-active", !active);
+  activeTab.setAttribute("aria-selected", String(active));
+  archivedTab.setAttribute("aria-selected", String(!active));
+  addButton.hidden = !active;
+  closeForm();
+  showStatus();
+  renderHabits();
+}
+
+addButton.addEventListener("click", () => openForm());
+document.querySelector("#close-form-button").addEventListener("click", closeForm);
+document.querySelector("#cancel-form-button").addEventListener("click", closeForm);
+habitForm.addEventListener("submit", handleFormSubmit);
+habitList.addEventListener("click", handleHabitAction);
+activeTab.addEventListener("click", () => switchView("active"));
+archivedTab.addEventListener("click", () => switchView("archived"));
 
 try {
-  const settings = await initializeDatabase();
-  status.textContent = `قاعدة البيانات جاهزة. السعة الحالية: ${settings.capacity}.`;
-  console.info(`Daab database initialized: ${DB_NAME}`, settings);
+  await initializeDatabase();
+  console.info(`Daab database initialized: ${DB_NAME}`);
+  await renderHabits();
 } catch (error) {
-  status.textContent = "تعذر تهيئة قاعدة البيانات المحلية.";
-  console.error("Daab database error:", error);
+  showStatus(error.message || "تعذر تهيئة قاعدة البيانات المحلية.", true);
+  console.error("Daab initialization error:", error);
 }
