@@ -49,13 +49,6 @@ export async function createInitialStep(habitId, value) {
     const transaction = db.transaction("steps", "readwrite");
     const completed = completeTransaction(transaction);
     const store = transaction.objectStore("steps");
-    const existingPromise = requestValue(store.index("by-habit").getAll(habitId));
-    const [existing] = await Promise.all([existingPromise, completed]);
-
-    if (existing.length) {
-      throw new Error("لهذه العادة خطوات بالفعل. يمكنك إضافة خطوة تالية بعد اجتياز تقييم شهري.");
-    }
-
     const step = {
       id: makeId(),
       habitId,
@@ -65,14 +58,23 @@ export async function createInitialStep(habitId, value) {
       cycleId: null,
       createdAt: new Date().toISOString(),
     };
-    await new Promise((resolve, reject) => {
-      const writeTransaction = db.transaction("steps", "readwrite");
-      const writeCompleted = completeTransaction(writeTransaction);
-      const request = writeTransaction.objectStore("steps").add(step);
-      request.onsuccess = () => resolve(writeCompleted);
-      request.onerror = () => reject(request.error);
+
+    const existingRequest = store.index("by-habit").getAll(habitId);
+    const stepPromise = new Promise((resolve, reject) => {
+      existingRequest.onsuccess = () => {
+        if (existingRequest.result.length) {
+          reject(new Error("لهذه العادة خطوات بالفعل. يمكنك إضافة خطوة تالية بعد اجتياز تقييم شهري."));
+          return;
+        }
+        const addRequest = store.add(step);
+        addRequest.onsuccess = () => resolve(step);
+        addRequest.onerror = () => reject(addRequest.error);
+      };
+      existingRequest.onerror = () => reject(existingRequest.error);
     });
-    return step;
+
+    const [createdStep] = await Promise.all([stepPromise, completed]);
+    return createdStep;
   } finally {
     db.close();
   }
