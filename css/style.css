@@ -720,7 +720,19 @@ textarea {
 .archive-day-results li { display: flex; align-items: center; gap: .55rem; }
 .archive-day-results .habit-dot { flex: 0 0 8px; width: 8px; height: 8px; }
 .archive-day-results small { margin-inline-start: auto; color: #898477; }
-.archive-back-link { margin: 1rem .25rem; }
+.archive-back-link { margin: 0 0 .75rem; }
+.archive-back-link-top { text-align: right; }
+.archive-habit-legend {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem;
+  margin: 0 0 .9rem; padding: .7rem .8rem; border: 1px solid #eeeae2;
+  border-radius: 10px; background: #faf9f6;
+}
+.archive-habit-legend[hidden] { display: none; }
+.archive-habit-legend-item { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; color: #514e45; }
+.archive-habit-legend-item .habit-dot { width: 8px; height: 8px; flex: 0 0 8px; }
+.archive-calendar-grid .calendar-day { cursor: default; }
+.archive-calendar-grid .calendar-day:hover { border-color: transparent; background: #faf9f6; }
+.archive-calendar-grid .calendar-day.is-future { opacity: .28; }
 @media (max-width: 760px) {
   .archive-calendar-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
