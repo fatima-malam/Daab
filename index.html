@@ -8,6 +8,13 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <nav class="side-nav" aria-label="القائمة الرئيسية">
+    <strong class="side-brand">دأب</strong>
+    <button type="button" data-page="calendar" aria-current="page">التقويم</button>
+    <button type="button" data-page="habits">العادات</button>
+    <button type="button" data-page="history">سجل التقييمات</button>
+    <button type="button" data-page="settings">الإعدادات</button>
+  </nav>
   <main class="app-shell">
     <header class="page-header">
       <div class="brand-mark" aria-hidden="true">د</div>
@@ -15,7 +22,7 @@
       <p class="tagline">خطوة صغيرة، واستمرار يصنع الفرق.</p>
     </header>
 
-    <section class="capacity-panel" aria-labelledby="capacity-title">
+    <details class="capacity-panel" aria-labelledby="capacity-title"><summary>◉ <span>سعة العادات</span></summary>
       <div>
         <h2 id="capacity-title">مساحتك للعادات</h2>
         <p id="capacity-summary">جارٍ تحميل السعة...</p>
@@ -23,9 +30,22 @@
       <div class="capacity-track" aria-hidden="true">
         <span id="capacity-fill"></span>
       </div>
-    </section>
+    </details>
 
-    <section class="habits-section" aria-labelledby="habits-title">
+    <div data-view="calendar">
+      <section class="calendar-section" aria-labelledby="calendar-title">
+        <div class="calendar-heading">
+          <div><h3 id="calendar-title">تقويم العادات</h3><p>اختاري يومًا لمراجعة إنجازاتك وتسجيلها.</p></div>
+          <strong id="calendar-year"></strong>
+        </div>
+        <div id="year-calendar" class="year-calendar" aria-label="تقويم الربع الحالي"></div>
+        <p class="archive-link-row"><a class="text-link" href="archive.html">عرض أرشيف التقويم الكامل ←</a></p>
+        <div id="day-habits-panel" class="day-habits-panel" hidden aria-live="polite"></div>
+        <input id="log-date" type="date" hidden aria-hidden="true" tabindex="-1">
+      </section>
+    </div>
+
+    <section data-view="habits" class="habits-section" aria-labelledby="habits-title">
       <div class="section-heading">
         <div>
           <h2 id="habits-title">عاداتك</h2>
@@ -40,20 +60,11 @@
       </div>
 
       <p id="status" class="status-message" role="status" aria-live="polite"></p>
-      <section class="calendar-section" aria-labelledby="calendar-title">
-        <div class="calendar-heading">
-          <div><h3 id="calendar-title">تقويم العادات</h3><p>اختاري يومًا لمراجعة إنجازاتك وتسجيلها.</p></div>
-          <strong id="calendar-year"></strong>
-        </div>
-        <div id="year-calendar" class="year-calendar" aria-label="تقويم الربع الحالي"></div>
-        <p class="archive-link-row"><a class="text-link" href="archive.html">عرض أرشيف التقويم الكامل ←</a></p>
-        <div id="day-habits-panel" class="day-habits-panel" hidden aria-live="polite"></div>
-        <input id="log-date" type="date" hidden aria-hidden="true" tabindex="-1">
-      </section>
+
       <div id="habit-list" class="habit-list"></div>
     </section>
 
-    <section class="settings-section" aria-labelledby="settings-title">
+    <section data-view="settings" class="settings-section" aria-labelledby="settings-title">
       <div class="section-heading">
         <div>
           <h2 id="settings-title">الإعدادات والنسخ الاحتياطي</h2>
@@ -80,7 +91,7 @@
       </div>
     </section>
 
-    <section class="history-section" aria-labelledby="history-title">
+    <section data-view="history" class="history-section" aria-labelledby="history-title">
       <div class="section-heading">
         <div>
           <h2 id="history-title">سجل التقييمات</h2>
