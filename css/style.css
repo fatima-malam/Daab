@@ -778,7 +778,7 @@ textarea {
 .app-shell {
   width: auto;
   max-width: 1250px;
-  margin: 0 190px 0 0;
+  margin: 0 0 0 190px;
   padding: 1.5rem 2rem 3rem;
 }
 .page-header { margin-bottom: 1rem; }
