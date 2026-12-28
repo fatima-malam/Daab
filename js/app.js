@@ -247,7 +247,7 @@ async function renderCapacity() {
   const used = activeHabits.length;
   const available = Math.max(0, capacity - used);
 
-  capacitySummary.textContent = `تستخدمين ${used} من ${capacity} · المتاح ${available}`;
+  capacitySummary.textContent = `${used} من ${capacity} عادات مستخدمة · ${available} متاحة`;
   capacityFill.style.width = `${capacity ? Math.min(100, (used / capacity) * 100) : 0}%`;
 }
 
@@ -315,15 +315,37 @@ async function renderMonthlyHistory() {
 
         for (const result of cycleResults) {
           const item = document.createElement("li");
+          item.className = "history-result";
+
+          const heading = document.createElement("div");
+          heading.className = "history-result-heading";
+
           const habitName = document.createElement("span");
+          habitName.className = "history-result-name";
           habitName.textContent = habitsById.get(result.habitId)?.title ?? "عادة محذوفة";
-          const details = document.createElement("span");
-          details.className = "history-result-details";
-          details.textContent = `${result.completedDays} من ${result.requiredDays} يومًا`;
+
           const status = document.createElement("strong");
           status.className = result.passed ? "is-passed" : "is-not-passed";
           status.textContent = result.passed ? "اجتازت" : "لم تجتز";
-          item.append(habitName, details, status);
+          heading.append(habitName, status);
+
+          const details = document.createElement("span");
+          details.className = "history-result-details";
+          details.textContent = `${result.completedDays} من ${result.requiredDays} يومًا`;
+
+          const progress = document.createElement("div");
+          progress.className = "history-result-track";
+          progress.setAttribute("aria-hidden", "true");
+          const progressFill = document.createElement("span");
+          const percentage = Math.min(
+            100,
+            Math.round((result.completedDays / Math.max(1, result.requiredDays)) * 100),
+          );
+          progressFill.style.width = `${percentage}%`;
+          progress.classList.toggle("is-passed", result.passed);
+          progress.append(progressFill);
+
+          item.append(heading, details, progress);
           list.append(item);
         }
 
