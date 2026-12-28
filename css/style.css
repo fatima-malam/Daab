@@ -1828,3 +1828,52 @@ body {
   .habit-card-controls { top: .3rem; left: .25rem; }
   .habit-expand { padding: .45rem .55rem; }
 }
+
+
+/* Final habit controls: icon-only steps disclosure and hollow progress ring */
+.habit-expand {
+  width: fit-content;
+  min-width: 2.35rem;
+  margin-top: .5rem;
+  padding: 0;
+  background: transparent;
+}
+.habit-expand > summary {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid #e7e0d6;
+  border-radius: 50%;
+  background: #f8f6f1;
+  color: #777366;
+  font-size: 1.35rem;
+  line-height: 1;
+  transition: transform .18s ease, background .18s ease;
+}
+.habit-expand > summary::before { content: none !important; }
+.habit-expand > summary:hover { background: #efede6; }
+.habit-expand[open] > summary { transform: rotate(180deg); }
+.habit-expand .habit-steps {
+  width: min(100%, 620px);
+  margin-top: .6rem;
+  padding: .7rem 0 .15rem;
+}
+.habit-check {
+  background: conic-gradient(#deded9 100%, #deded9 0) !important;
+}
+.habit-check.is-completed {
+  background: conic-gradient(var(--habit-color) var(--progress, 0%), #deded9 0) !important;
+}
+.habit-check::before {
+  inset: 8px;
+  background: #fffefa !important;
+}
+@media (max-width: 520px) {
+  .habit-expand > summary {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1.2rem;
+  }
+}
