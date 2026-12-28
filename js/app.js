@@ -114,9 +114,9 @@ async function renderHabit(habit, completed) {
   const current = document.createElement("p");
   current.className = "habit-current-step";
   if (currentStep) {
-    current.textContent = currentStep.title;
+    current.textContent = `الخطوة الحالية: ${currentStep.title}`;
   } else if (habit.status === "active") {
-    current.textContent = "تتابعين العادة مباشرة";
+    current.textContent = "الخطوة الحالية: متابعة العادة مباشرة";
   } else {
     current.textContent = "لا توجد خطوة حالية";
   }
@@ -139,7 +139,8 @@ async function renderHabit(habit, completed) {
     logButton.setAttribute("aria-pressed", String(completed));
     logButton.setAttribute("aria-label", completed ? "إلغاء إنجاز العادة لهذا اليوم" : "تسجيل إنجاز العادة لهذا اليوم");
     logButton.title = completed ? "تم الإنجاز اليوم — اضغطي للإلغاء" : "تسجيل إنجاز اليوم";
-    logButton.innerHTML = `<span class="habit-progress-percent">${progressPercent}%</span><span class="habit-progress-track" aria-hidden="true"><span style="width: ${progressPercent}%"></span></span>`;
+    logButton.style.setProperty("--progress", `${progressPercent}%`);
+    logButton.innerHTML = `<span class="habit-progress-percent">${progressPercent}%</span>`;
     progress.append(logButton);
     const days = document.createElement("span");
     days.className = "habit-progress-days";
@@ -224,9 +225,12 @@ async function renderHabit(habit, completed) {
   if (stepActions.childElementCount) stepSection.append(stepActions);
   expandable.append(stepSection);
 
+  expandToggle.textContent = "الخطوات";
+  info.append(expandable);
+
   const controls = document.createElement("div");
   controls.className = "habit-card-controls";
-  controls.append(expandable, menu);
+  controls.append(menu);
 
   const top = document.createElement("div");
   top.className = "habit-card-top";
