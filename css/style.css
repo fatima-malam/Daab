@@ -1050,3 +1050,146 @@ body { background: #f4f1eb; }
 .habit-check.is-completed {
   background: conic-gradient(var(--habit-color) var(--progress, 0%), color-mix(in srgb, var(--habit-color) 18%, white) 0);
 }
+
+
+/* Fixed navigation and independently scrolling habit list */
+.side-nav {
+  position: fixed;
+  top: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  right: auto;
+  height: auto;
+  overflow-y: auto;
+}
+.app-shell {
+  width: auto;
+  max-width: none;
+  height: 100vh;
+  min-height: 0;
+  margin-left: 190px;
+  margin-right: 0;
+  padding: 1rem 1.25rem;
+  overflow: hidden;
+}
+.habits-section.surface-card {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 2rem);
+  min-height: 0;
+  overflow: hidden;
+}
+.habits-section .section-heading,
+.habits-section .tabs,
+.habits-section > .status-message {
+  flex: 0 0 auto;
+}
+.habit-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  align-content: start;
+  padding: .2rem .35rem .8rem 0;
+  overscroll-behavior: contain;
+}
+.habit-card-top {
+  align-items: center;
+  gap: 1rem;
+}
+.habit-check-area {
+  flex: 0 0 104px;
+  gap: .18rem;
+}
+.habit-check {
+  width: 76px;
+  height: 76px;
+  border: 0;
+  border-radius: 50%;
+  background: #deded9;
+  color: #4b493f;
+  box-shadow: none;
+}
+.habit-check::before { display: none; }
+.habit-check.is-completed {
+  background: var(--habit-color);
+  color: white;
+}
+.habit-progress-percent { font-size: 1.15rem; font-weight: 800; }
+.habit-progress-days { color: #777366; font-size: .72rem; white-space: nowrap; }
+.habit-card-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  align-self: center;
+}
+.habit-card-controls {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  flex: 0 0 auto;
+}
+.habit-expand {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.habit-expand > summary {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: 50%;
+  color: #777366;
+  cursor: pointer;
+  font-size: 1.3rem;
+}
+.habit-expand > summary:hover { background: #f0ede6; }
+.habit-expand > summary::before { content: none; }
+.habit-expand[open] > summary { transform: rotate(180deg); }
+.habit-expand .habit-steps {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + .45rem);
+  right: 0;
+  width: min(330px, 78vw);
+  max-height: 60vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: .85rem;
+  border: 1px solid #e7e0d6;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--habit-color) 10%, #fffefa);
+  box-shadow: 0 8px 24px #29282018;
+}
+.habit-menu { align-self: center; }
+@media (max-width: 760px) {
+  .side-nav {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: auto;
+    margin: .6rem;
+  }
+  .app-shell {
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: .5rem .75rem 1rem;
+    overflow: visible;
+  }
+  .habits-section.surface-card {
+    height: auto;
+    min-height: calc(100vh - 9rem);
+    overflow: visible;
+  }
+  .habit-list { overflow: visible; }
+}
+@media (max-width: 520px) {
+  .habit-check-area { flex-basis: 78px; }
+  .habit-check { width: 66px; height: 66px; }
+  .habit-card-top { gap: .45rem; }
+  .habit-card-controls { gap: 0; }
+  .habit-progress-days { font-size: .64rem; }
+}
