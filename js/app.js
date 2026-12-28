@@ -231,9 +231,9 @@ async function renderHabit(habit, completed) {
 
   const top = document.createElement("div");
   top.className = "habit-card-top";
+  info.append(expandable);
   top.append(progress, info, controls);
   layout.append(top);
-  layout.append(expandable);
   card.append(layout);
   return card;
 }
