@@ -1569,3 +1569,21 @@ body { background: #f4f1eb; }
   inset-inline-end: 0;
   z-index: 103;
 }
+
+
+/* Correct circular progress: the circumference itself is the progress bar */
+.habit-check {
+  background: conic-gradient(#deded9 100%, #deded9 0) !important;
+  box-shadow: none !important;
+}
+.habit-check::before {
+  inset: 6px;
+  background: #fffefa;
+}
+.habit-check.is-completed {
+  background: conic-gradient(var(--habit-color) var(--progress, 0%), #deded9 0) !important;
+  box-shadow: none !important;
+}
+.habit-check.is-completed::before {
+  background: #fffefa;
+}
