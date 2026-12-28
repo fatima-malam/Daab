@@ -1,0 +1,94 @@
+/* Archive scrolling and evaluation history. Keep import order from style.css. */
+
+min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+body.archive-page .app-shell {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: none;
+  width: auto;
+  margin: 0;
+  padding: 1.25rem clamp(1rem, 2vw, 2rem) 3rem;
+  overflow: visible;
+}
+body.archive-page .archive-calendar-section {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+/* Evaluation history and habit capacity: clearer monthly summaries */
+.history-section { display: flex; flex-direction: column; gap: 1rem; }
+.history-section > .section-heading { margin-bottom: .15rem; }
+.capacity-panel {
+  width: min(100%, 620px);
+  margin: 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid #e5e0d6;
+  border-radius: 16px;
+  background: #fffefa;
+}
+.capacity-panel-heading {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.capacity-panel-heading h2 { margin: 0; font-size: 1rem; }
+.capacity-panel-heading .capacity-caption {
+  margin: .2rem 0 0; color: #898477; font-size: .8rem;
+}
+.capacity-symbol {
+  display: grid; place-items: center; flex: 0 0 2.4rem;
+  width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  background: #edf1e9; color: #596b50; font-size: 1.25rem;
+}
+.capacity-summary {
+  margin: .9rem 0 .5rem; color: #514e45; font-size: .9rem; font-weight: 700;
+}
+.capacity-track {
+  height: 9px; margin: 0; overflow: hidden;
+  border-radius: 99px; background: #eeeae2;
+}
+.capacity-track span { border-radius: inherit; background: #8c9a7a; transition: width .25s ease; }
+.monthly-history-list { display: grid; gap: .9rem; margin-top: 0; }
+.history-card { padding: 1.1rem 1.2rem; border-radius: 15px; }
+.history-card-heading {
+  align-items: center; padding-bottom: .7rem; border-bottom: 1px solid #eeeae2;
+}
+.history-card h3 { color: #39372f; font-size: 1.02rem; }
+.history-outcome {
+  padding: .25rem .6rem; border-radius: 99px;
+  background: #f7ece8; color: #a04438; font-size: .76rem; font-weight: 700;
+}
+.history-outcome.is-passed { background: #edf1e9; color: #596b50; }
+.history-capacity { margin: .7rem 0 0; color: #777366; font-size: .82rem; }
+.history-results { gap: .75rem; margin-top: .8rem; padding: .8rem 0 0; }
+.history-results li.history-result {
+  display: grid; gap: .35rem; padding: .65rem .75rem;
+  border: 1px solid #eeeae2; border-radius: 10px; background: #fffefa;
+}
+.history-result-heading {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .35rem .75rem;
+}
+.history-result-name { color: #39372f; font-size: .88rem; font-weight: 700; }
+.history-result-heading strong { font-size: .78rem; }
+.history-result-details { color: #898477; font-size: .77rem; }
+.history-result-track { height: 6px; overflow: hidden; border-radius: 99px; background: #eeeae2; }
+.history-result-track > span {
+  display: block; height: 100%; border-radius: inherit;
+  background: #b66a58; transition: width .2s ease;
+}
+.history-result-track.is-passed > span { background: #8c9a7a; }
+@media (max-width: 520px) {
+  .capacity-panel { padding: .95rem; }
+  .history-card { padding: .9rem; }
+  .history-card-heading { align-items: flex-start; }
+}
+
+
+/* Temporary artwork placeholders */
+.image-placeholder {
+  display: block;
