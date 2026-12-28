@@ -1307,8 +1307,6 @@ body { background: #f4f1eb; }
   .habit-card-controls { top: .4rem; left: .35rem; }
   .habit-progress-percent { font-size: 1rem; }
 }
-<<<<<<< HEAD
-=======
 
 
 /* Progress circle + bar, visible menu above card, and inline steps */
@@ -1616,4 +1614,217 @@ body { background: #f4f1eb; }
   position: relative;
   z-index: 1 !important;
 }
->>>>>>> parent of a00a699 (Expand progress indicator to contain full progress area)
+
+
+/* Habit cards: expandable steps stay inside the card; only the list scrolls */
+body {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.app-shell {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.side-nav {
+  position: fixed;
+  top: 1rem;
+  bottom: 1rem;
+  height: auto;
+}
+.habits-section.surface-card {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 2rem);
+  height: calc(100dvh - 2rem);
+  min-height: 0;
+  overflow: hidden;
+}
+.habits-section .section-heading,
+.habits-section .tabs,
+.habits-section > .status-message {
+  flex: 0 0 auto;
+}
+.habit-list {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  align-content: start;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: .2rem .35rem .9rem 0;
+}
+.habit-card {
+  position: relative;
+  overflow: visible;
+}
+.habit-card-top {
+  position: relative;
+  align-items: stretch;
+}
+.habit-card-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  align-self: center;
+  padding: 1rem 1rem 1rem 4.25rem;
+}
+.habit-card-controls {
+  position: absolute;
+  top: .45rem;
+  left: .45rem;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+}
+.habit-card-controls .habit-menu { position: relative; }
+.habit-expand {
+  position: static;
+  display: block;
+  width: 100%;
+  margin: .55rem 0 0;
+  padding: .55rem .75rem;
+  border: 0;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--habit-color) 9%, #fffefa);
+}
+.habit-expand > summary {
+  display: block;
+  width: fit-content;
+  padding: .15rem 0;
+  color: #777366;
+  cursor: pointer;
+  font-size: .8rem;
+  list-style: none;
+}
+.habit-expand > summary::-webkit-details-marker { display: none; }
+.habit-expand > summary::before {
+  content: "＋";
+  margin-inline-end: .35rem;
+  color: #718366;
+}
+.habit-expand[open] > summary::before { content: "−"; }
+.habit-expand .habit-steps {
+  position: static;
+  width: 100%;
+  max-height: none;
+  overflow: visible;
+  margin: .35rem 0 0;
+  padding: .65rem .2rem .15rem;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--habit-color) 20%, #e5e0d6);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.habit-check-area {
+  flex: 0 0 104px;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+}
+.habit-check {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  min-height: 68px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: conic-gradient(#deded9 100%, #deded9 0) !important;
+  color: #514e45;
+  box-shadow: none !important;
+}
+.habit-check::before {
+  position: absolute;
+  z-index: 0;
+  inset: 6px;
+  border-radius: 50%;
+  background: #fffefa;
+  content: "";
+}
+.habit-check.is-completed {
+  background: conic-gradient(var(--habit-color) var(--progress, 0%), #deded9 0) !important;
+  color: #394733;
+}
+.habit-check.is-completed::before { background: #fffefa; }
+.habit-check > span {
+  position: relative;
+  z-index: 1;
+}
+.habit-progress-percent {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.habit-progress-days,
+.habit-stage-label {
+  color: #777366;
+  font-size: .66rem;
+  white-space: nowrap;
+}
+.habit-card:has(.habit-menu[open]) { z-index: 20; }
+.habit-card-controls:has(.habit-menu[open]) { z-index: 21; }
+.habit-menu { position: relative; z-index: 22; }
+.habit-menu-items { z-index: 23; }
+
+@media (max-width: 760px) {
+  .side-nav {
+    position: fixed;
+    inset: .5rem auto .5rem .5rem;
+    width: 126px;
+    height: auto;
+    margin: 0;
+    padding: .6rem .45rem;
+    flex-wrap: nowrap;
+    flex-direction: column;
+    align-items: stretch;
+    overflow-y: auto;
+  }
+  .side-brand {
+    padding: .2rem .35rem .6rem;
+    font-size: 1.35rem;
+  }
+  .side-nav .tagline { font-size: .68rem; }
+  .side-nav button {
+    padding: .5rem .45rem;
+    font-size: .78rem;
+  }
+  .app-shell {
+    height: 100vh;
+    height: 100dvh;
+    margin: 0 0 0 126px;
+    padding: .65rem;
+    overflow: hidden;
+  }
+  .habits-section.surface-card {
+    height: calc(100vh - 1.3rem);
+    height: calc(100dvh - 1.3rem);
+    min-height: 0;
+    padding: .85rem;
+    overflow: hidden;
+  }
+  .habit-list { overflow-y: auto; }
+}
+@media (max-width: 520px) {
+  .habit-card-top { gap: .35rem; }
+  .habit-check-area { flex-basis: 72px; }
+  .habit-check {
+    flex-basis: 58px;
+    width: 58px;
+    height: 58px;
+    min-height: 58px;
+  }
+  .habit-progress-percent { font-size: .88rem; }
+  .habit-progress-days,
+  .habit-stage-label { font-size: .58rem; }
+  .habit-card-info { padding: .8rem  .6rem .8rem 2.8rem; }
+  .habit-card-controls { top: .3rem; left: .25rem; }
+  .habit-expand { padding: .45rem .55rem; }
+}
