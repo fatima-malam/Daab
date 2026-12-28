@@ -960,16 +960,18 @@ textarea {
 /* Refined habit page surfaces and progress rings */
 :root { --surface-radius: 18px; }
 body { background: #f4f1eb; }
-.side-nav {
-  inset-block: 1rem;
-  inset-inline-start: 1rem;
+ .side-nav {
+  top: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  right: auto;
   width: 190px;
   height: auto;
   border: 1px solid #e7e0d6;
   border-radius: var(--surface-radius);
   box-shadow: 0 5px 20px #40372a0a;
 }
-.app-shell { margin-inline-start: 190px; }
+.app-shell { margin-left: 190px; margin-right: 0; }
 .habits-section.surface-card {
   padding: 1.4rem;
   border: 1px solid #e7e0d6;
