@@ -1930,3 +1930,51 @@ body {
 @media (max-width: 520px) {
   .habit-check::before { inset: 9px; }
 }
+
+
+/* Correct the expandable steps width and draw the progress ring as a masked arc */
+.habit-expand {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  background: color-mix(in srgb, var(--habit-color) 8%, #fffefa);
+}
+.habit-expand .habit-steps {
+  width: 100%;
+  max-width: none;
+}
+.habit-check {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.habit-check::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(#deded9 0deg 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+  pointer-events: none;
+}
+.habit-check.is-completed::before {
+  background: conic-gradient(
+    var(--habit-color) 0 var(--progress, 0%),
+    #deded9 var(--progress, 0%) 100%
+  );
+}
+.habit-check > span {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 520px) {
+  .habit-check::before {
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  }
+}
