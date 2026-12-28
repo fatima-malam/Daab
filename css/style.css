@@ -2331,7 +2331,7 @@ body.archive-page .archive-calendar-section {
 .habits-hero {
   position: relative;
   isolation: isolate;
-  min-height: 190px;
+  min-height: 30px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -2385,7 +2385,7 @@ body.archive-page .archive-calendar-section {
 
 /* Month artwork is a full-width card header with the month title layered on top. */
 .month-artwork {
-  min-height: 116px;
+  min-height: 46px;
   margin: -.65rem -.65rem .7rem;
   border-radius: 10px 10px 7px 7px;
 }
