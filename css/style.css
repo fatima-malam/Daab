@@ -2118,3 +2118,27 @@ body {
     min-height: 104px;
   }
 }
+
+
+/* Archive page: restore normal document scrolling without affecting the habit dashboard */
+body.archive-page {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+body.archive-page .app-shell {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: none;
+  width: auto;
+  margin: 0;
+  padding: 1.25rem clamp(1rem, 2vw, 2rem) 3rem;
+  overflow: visible;
+}
+body.archive-page .archive-calendar-section {
+  width: 100%;
+  box-sizing: border-box;
+}
