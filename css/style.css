@@ -1044,3 +1044,7 @@ body { background: #f4f1eb; }
   .habit-progress-percent { font-size: 1rem; }
   .habit-progress-days { font-size: .57rem; }
 }
+
+.habit-check.is-completed {
+  background: conic-gradient(var(--habit-color) var(--progress, 0%), color-mix(in srgb, var(--habit-color) 18%, white) 0);
+}
