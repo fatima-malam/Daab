@@ -1994,3 +1994,15 @@ body {
   width: 100%;
   max-width: 100%;
 }
+
+
+/* Keep the closed steps control visually minimal; show the habit tint only when expanded */
+.habit-card-info > .habit-expand:not([open]) {
+  background: transparent;
+}
+.habit-card-info > .habit-expand:not([open]) .habit-steps {
+  display: none;
+}
+.habit-card-info > .habit-expand[open] {
+  background: color-mix(in srgb, var(--habit-color) 8%, #fffefa);
+}
