@@ -1614,3 +1614,73 @@ body { background: #f4f1eb; }
   position: relative;
   z-index: 1 !important;
 }
+
+
+/* Progress indicator now contains the complete progress information */
+.habit-check-area {
+  flex: 0 0 124px !important;
+  min-height: 124px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: .55rem !important;
+  background: transparent !important;
+}
+.habit-check-area.is-completed { background: transparent !important; }
+.habit-check {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: .2rem !important;
+  flex: 0 0 108px !important;
+  width: 108px !important;
+  height: 108px !important;
+  min-height: 108px !important;
+  padding: 9px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: conic-gradient(#deded9 100%, #deded9 0) !important;
+  color: #514e45 !important;
+  box-shadow: none !important;
+  isolation: isolate;
+}
+.habit-check.is-completed {
+  background: conic-gradient(var(--habit-color) var(--progress, 0%), #deded9 0) !important;
+  color: #394733 !important;
+}
+.habit-check::before {
+  position: absolute;
+  z-index: -1 !important;
+  inset: 7px !important;
+  border-radius: 50%;
+  background: #fffefa !important;
+  content: "";
+}
+.habit-check.is-completed::before {
+  background: color-mix(in srgb, var(--habit-color) 8%, #fffefa) !important;
+}
+.habit-check > span { position: relative; z-index: 1; }
+.habit-progress-percent { font-size: 1.05rem !important; }
+.habit-progress-days, .habit-stage-label {
+  align-self: center !important;
+  font-size: .64rem !important;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .habit-check-area {
+    flex: 0 0 100px !important;
+    min-height: 100px;
+    padding: .35rem !important;
+  }
+  .habit-check {
+    flex-basis: 92px !important;
+    width: 92px !important;
+    height: 92px !important;
+    min-height: 92px !important;
+    padding: 7px !important;
+  }
+  .habit-progress-percent { font-size: .95rem !important; }
+  .habit-progress-days, .habit-stage-label { font-size: .58rem !important; }
+}
