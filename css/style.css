@@ -955,3 +955,92 @@ textarea {
   .habit-check { width: 50px; height: 50px; border-width: 3px; }
   .habit-expand { margin-inline-start: 70px; }
 }
+
+
+/* Refined habit page surfaces and progress rings */
+:root { --surface-radius: 18px; }
+body { background: #f4f1eb; }
+.side-nav {
+  inset-block: 1rem;
+  inset-inline-start: 1rem;
+  width: 190px;
+  height: auto;
+  border: 1px solid #e7e0d6;
+  border-radius: var(--surface-radius);
+  box-shadow: 0 5px 20px #40372a0a;
+}
+.app-shell { margin-inline-start: 190px; }
+.habits-section.surface-card {
+  padding: 1.4rem;
+  border: 1px solid #e7e0d6;
+  border-radius: var(--surface-radius);
+  background: #fffefa;
+  box-shadow: 0 5px 20px #40372a0a;
+}
+.habit-card {
+  overflow: hidden;
+  border-radius: 15px;
+  background: #fffefa;
+}
+.habit-card-top { align-items: center; }
+.habit-check-area { flex-basis: 94px; gap: .25rem; }
+.habit-check {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .05rem;
+  width: 82px;
+  height: 82px;
+  border: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--habit-color) var(--progress, 0%), color-mix(in srgb, var(--habit-color) 18%, white) 0);
+  color: #4b493f;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--habit-color) 12%, white);
+}
+.habit-check::before {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: #fffefa;
+  content: "";
+}
+.habit-check > span { position: relative; z-index: 1; }
+.habit-check:hover { transform: scale(1.025); }
+.habit-check.is-completed { color: #394733; }
+.habit-check.is-completed::before { background: #fffefa; }
+.habit-progress-percent { font-size: 1.15rem; font-weight: 800; line-height: 1.2; }
+.habit-progress-days { font-size: .62rem; white-space: nowrap; }
+.habit-title-row h3 { font-size: 1.12rem; }
+.habit-card-info { padding: .25rem 0; }
+.habit-current-step { color: #777366; }
+.habit-expand {
+  margin: .8rem 0 0;
+  padding: .65rem .85rem .8rem;
+  border: 0;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--habit-color) 11%, white);
+}
+.habit-expand > summary { color: #5c594f; }
+.habit-expand .habit-steps { background: transparent; }
+.habit-stage-label { font-size: .68rem; }
+.capacity-panel { margin: 1rem 0; }
+@media (max-width: 760px) {
+  .side-nav {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: auto;
+    margin: .6rem;
+    border-radius: 14px;
+  }
+  .app-shell { margin: 0; }
+  .habits-section.surface-card { padding: 1rem; }
+}
+@media (max-width: 520px) {
+  .habit-check-area { flex-basis: 78px; }
+  .habit-check { width: 70px; height: 70px; }
+  .habit-progress-percent { font-size: 1rem; }
+  .habit-progress-days { font-size: .57rem; }
+}
