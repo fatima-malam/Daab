@@ -114,7 +114,7 @@ async function renderHabit(habit, completed) {
   const current = document.createElement("p");
   current.className = "habit-current-step";
   if (currentStep) {
-    current.textContent = currentStep.title;
+    current.textContent = `الخطوة الحالية: ${currentStep.title}`;
   } else if (habit.status === "active") {
     current.textContent = "تتابعين العادة مباشرة";
   } else {
