@@ -114,7 +114,7 @@ async function renderHabit(habit, completed) {
   const current = document.createElement("p");
   current.className = "habit-current-step";
   if (currentStep) {
-    current.textContent = `الخطوة الحالية: ${currentStep.title}`;
+    current.textContent = currentStep.title;
   } else if (habit.status === "active") {
     current.textContent = "تتابعين العادة مباشرة";
   } else {
@@ -135,23 +135,22 @@ async function renderHabit(habit, completed) {
     const logButton = document.createElement("button");
     logButton.type = "button";
     logButton.className = completed ? "habit-check is-completed" : "habit-check";
-    logButton.style.setProperty("--progress", `${progressPercent}%`);
     logButton.dataset.action = "toggle-log";
     logButton.setAttribute("aria-pressed", String(completed));
     logButton.setAttribute("aria-label", completed ? "إلغاء إنجاز العادة لهذا اليوم" : "تسجيل إنجاز العادة لهذا اليوم");
     logButton.title = completed ? "تم الإنجاز اليوم — اضغطي للإلغاء" : "تسجيل إنجاز اليوم";
-    logButton.innerHTML = `<span class="habit-progress-percent">${progressPercent}%</span>`;
+    logButton.innerHTML = `<span class="habit-progress-percent">${progressPercent}%</span><span class="habit-progress-track" aria-hidden="true"><span style="width: ${progressPercent}%"></span></span>`;
+    progress.append(logButton);
     const days = document.createElement("span");
     days.className = "habit-progress-days";
     days.textContent = `${completedDays} من ${requiredDays} يوم`;
-    logButton.append(days);
+    progress.append(days);
     if (isEstablishing) {
       const stage = document.createElement("span");
       stage.className = "habit-stage-label";
       stage.textContent = "مرحلة التأسيس";
-      logButton.append(stage);
+      progress.append(stage);
     }
-    progress.append(logButton);
   } else {
     const archivedLabel = document.createElement("span");
     archivedLabel.className = "habit-stage-label";
@@ -227,9 +226,7 @@ async function renderHabit(habit, completed) {
 
   const controls = document.createElement("div");
   controls.className = "habit-card-controls";
-  controls.append(menu);
-
-  info.append(expandable);
+  controls.append(expandable, menu);
 
   const top = document.createElement("div");
   top.className = "habit-card-top";
