@@ -37,6 +37,7 @@ function normalizeHabitInput(input) {
   const title = String(input?.title ?? "").trim();
   const description = String(input?.description ?? "").trim();
   const color = /^#[0-9a-fA-F]{6}$/.test(String(input?.color ?? "")) ? String(input.color) : "#78936f";
+  const icon = String(input?.icon ?? "").trim().slice(0, 8);
 
   if (!title) {
     throw new Error("اكتبي اسم العادة أولًا.");
@@ -50,11 +51,11 @@ function normalizeHabitInput(input) {
     throw new Error("وصف العادة يجب ألا يتجاوز 500 حرف.");
   }
 
-  return { title, description, color };
+  return { title, description, color, icon };
 }
 
 export async function createHabit(input) {
-  const { title, description, color } = normalizeHabitInput(input);
+  const { title, description, color, icon } = normalizeHabitInput(input);
   const db = await openDatabase();
 
   try {
@@ -81,6 +82,7 @@ export async function createHabit(input) {
       title,
       description,
       color,
+      icon,
       status: "active",
       createdAt: now.toISOString(),
       updatedAt: now.toISOString(),
@@ -139,7 +141,7 @@ export async function getHabits({ status = "active" } = {}) {
 }
 
 export async function updateHabit(habitId, changes) {
-  const { title, description, color } = normalizeHabitInput(changes);
+  const { title, description, color, icon } = normalizeHabitInput(changes);
   const db = await openDatabase();
 
   try {
@@ -163,6 +165,7 @@ export async function updateHabit(habitId, changes) {
       title,
       description,
       color,
+      icon,
       updatedAt: new Date().toISOString(),
     };
 
