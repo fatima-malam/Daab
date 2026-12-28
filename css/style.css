@@ -2032,3 +2032,59 @@ body {
   min-width: 0;
   max-width: 100%;
 }
+
+
+/* Prevent the habit grid and its cards from sizing to the widest card/content */
+.habit-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+.habit-list > .habit-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.habit-card-layout,
+.habit-card-top {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.habit-card-top {
+  display: flex;
+}
+.habit-card-info {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.habit-card-info > .habit-expand {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.habit-card-info > .habit-expand .habit-steps {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.habit-card-info > .habit-expand .steps-list {
+  width: 100%;
+  min-width: 0;
+}
+.habit-card-info > .habit-expand .step-item {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.habit-card-info > .habit-expand .step-item > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
