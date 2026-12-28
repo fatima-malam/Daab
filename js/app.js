@@ -225,7 +225,6 @@ async function renderHabit(habit, completed) {
   if (stepActions.childElementCount) stepSection.append(stepActions);
   expandable.append(stepSection);
 
-  expandToggle.textContent = "الخطوات";
   info.append(expandable);
 
   const controls = document.createElement("div");
