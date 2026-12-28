@@ -2298,3 +2298,107 @@ body.archive-page .archive-calendar-section {
     height: 72px;
   }
 }
+
+
+/* Image layers integrated into their parent surfaces */
+.side-nav {
+  position: fixed;
+  isolation: isolate;
+  overflow: hidden;
+}
+.side-nav .sidebar-image {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  width: 100%;
+  height: 34%;
+  min-height: 145px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  pointer-events: none;
+}
+.side-nav > :not(.sidebar-image) {
+  position: relative;
+  z-index: 1;
+}
+
+/* The habits heading and tabs sit over the image within the same card. */
+.habits-section {
+  position: relative;
+  overflow: hidden;
+}
+.habits-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin: -1.4rem -1.4rem 1rem;
+  padding: 1.4rem 1.4rem .2rem;
+}
+.habits-hero .habits-image {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  pointer-events: none;
+}
+.habits-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg, #29282012 0%, #29282045 100%);
+  pointer-events: none;
+}
+.habits-hero .section-heading,
+.habits-hero .tabs {
+  position: relative;
+  z-index: 1;
+}
+.habits-hero .section-heading h2,
+.habits-hero .section-heading p {
+  color: #fffefa;
+  text-shadow: 0 1px 5px #29282080;
+}
+.habits-hero .tabs {
+  margin-top: 1rem;
+  border-bottom-color: #ffffff80;
+}
+.habits-hero .tab { color: #fffefa; }
+.habits-hero .tab.is-active { color: #fffefa; }
+.habits-hero .tab.is-active::after { background: #fffefa; }
+
+@media (max-width: 520px) {
+  .habits-hero {
+    min-height: 155px;
+    margin: -.8rem -.8rem .9rem;
+    padding: 1rem .8rem .15rem;
+  }
+}
+
+/* Month artwork is a full-width card header with the month title layered on top. */
+.month-artwork {
+  min-height: 116px;
+  margin: -.65rem -.65rem .7rem;
+  border-radius: 10px 10px 7px 7px;
+}
+.month-artwork .month-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.month-artwork h4 {
+  z-index: 1;
+  background: linear-gradient(0deg, #29282075, #29282012 85%);
+}
+@media (max-width: 760px) {
+  .month-artwork { min-height: 100px; }
+}
