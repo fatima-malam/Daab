@@ -92,15 +92,19 @@
         <p class="empty-state">جارٍ تحميل سجل التقييمات...</p>
       </div>
     
-    <details class="capacity-panel" aria-labelledby="capacity-title"><summary>◉ <span>سعة العادات</span></summary>
-      <div>
-        <h2 id="capacity-title">مساحتك للعادات</h2>
-        <p id="capacity-summary">جارٍ تحميل السعة...</p>
-      </div>
-      <div class="capacity-track" aria-hidden="true">
-        <span id="capacity-fill"></span>
-      </div>
-    </details>
+    <section class="capacity-panel" aria-labelledby="capacity-title">
+        <div class="capacity-panel-heading">
+          <div>
+            <h2 id="capacity-title">سعة العادات</h2>
+            <p class="capacity-caption">مساحتك الحالية للعادات النشطة.</p>
+          </div>
+          <span class="capacity-symbol" aria-hidden="true">◉</span>
+        </div>
+        <p id="capacity-summary" class="capacity-summary">جارٍ تحميل السعة...</p>
+        <div class="capacity-track" role="img" aria-label="نسبة العادات المستخدمة من السعة">
+          <span id="capacity-fill"></span>
+        </div>
+      </section>
 </section>
 
     <section class="form-panel" id="habit-form-panel" hidden aria-labelledby="form-title">
