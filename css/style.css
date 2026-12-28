@@ -1587,3 +1587,30 @@ body { background: #f4f1eb; }
 .habit-check.is-completed::before {
   background: #fffefa;
 }
+
+
+/* Fix progress circle layering: center stays hollow, circumference shows progress */
+.habit-check {
+  position: relative;
+  isolation: isolate;
+  background: conic-gradient(#deded9 100%, #deded9 0) !important;
+  box-shadow: none !important;
+}
+.habit-check::before {
+  position: absolute;
+  z-index: 0 !important;
+  inset: 6px !important;
+  border-radius: 50%;
+  background: #fffefa !important;
+  content: "";
+}
+.habit-check.is-completed {
+  background: conic-gradient(var(--habit-color) var(--progress, 0%), #deded9 0) !important;
+}
+.habit-check.is-completed::before {
+  background: #fffefa !important;
+}
+.habit-check > span {
+  position: relative;
+  z-index: 1 !important;
+}
