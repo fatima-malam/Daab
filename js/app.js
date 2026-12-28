@@ -20,7 +20,6 @@ const formPanel = document.querySelector("#habit-form-panel");
 const habitForm = document.querySelector("#habit-form");
 const formTitle = document.querySelector("#form-title");
 const titleInput = document.querySelector("#habit-title");
-const descriptionInput = document.querySelector("#habit-description");
 const colorInput = document.querySelector("#habit-color");
 const iconInput = document.querySelector("#habit-icon");
 const saveButton = document.querySelector("#save-habit-button");
@@ -80,6 +79,12 @@ async function renderHabit(habit, completed) {
 
   const steps = await getStepsForHabit(habit.id);
   const results = await getRecordsByIndex("monthlyResults", "by-habit", habit.id);
+  const dailyLogs = await getRecordsByIndex("dailyLogs", "by-habit", habit.id);
+  const settings = await getSettings();
+  const requiredDays = Number(settings?.requiredDays ?? 28);
+  const monthPrefix = selectedDate.slice(0, 7);
+  const completedDays = dailyLogs.filter((log) => log.date.startsWith(`${monthPrefix}-`) && log.date <= selectedDate).length;
+  const progressPercent = Math.min(100, Math.round((completedDays / Math.max(1, requiredDays)) * 100));
   const usedCycleIds = new Set(steps.map((step) => step.cycleId).filter(Boolean));
   const hasUnusedPassedCycle = results.some(
     (result) => result.passed && !usedCycleIds.has(result.cycleId),
@@ -134,7 +139,8 @@ async function renderHabit(habit, completed) {
     logButton.setAttribute("aria-pressed", String(completed));
     logButton.setAttribute("aria-label", completed ? "إلغاء إنجاز العادة لهذا اليوم" : "تسجيل إنجاز العادة لهذا اليوم");
     logButton.title = completed ? "تم الإنجاز اليوم — اضغطي للإلغاء" : "تسجيل إنجاز اليوم";
-    logButton.textContent = completed ? "✓" : "";
+    logButton.style.setProperty("--progress", `${progressPercent}%`);
+    logButton.innerHTML = `<span class="habit-progress-percent">${progressPercent}%</span><span class="habit-progress-days">${completedDays} من ${requiredDays} يوم</span>`;
     progress.append(logButton);
     if (isEstablishing) {
       const stage = document.createElement("span");
@@ -362,7 +368,6 @@ function openForm(habit = null) {
   formTitle.textContent = habit ? "تعديل العادة" : "عادة جديدة";
   saveButton.textContent = habit ? "حفظ التعديلات" : "حفظ العادة";
   titleInput.value = habit?.title ?? "";
-  descriptionInput.value = habit?.description ?? "";
   colorInput.value = habit?.color ?? "#78936f";
   iconInput.value = habit?.icon ?? "";
   formPanel.hidden = false;
@@ -409,7 +414,6 @@ async function handleFormSubmit(event) {
   try {
     const data = {
       title: titleInput.value,
-      description: descriptionInput.value,
       color: colorInput.value,
       icon: iconInput.value.trim(),
     };
