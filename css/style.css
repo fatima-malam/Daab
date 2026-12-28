@@ -2445,39 +2445,72 @@ body.archive-page .archive-calendar-section {
 }
 
 
-
-
-/* Single-color hollow habit progress ring. */
+/* Striped progress ring: diagonal texture in shades of the habit color. */
 .habit-check {
-  --ring-width: 7px;
   position: relative;
   isolation: isolate;
+  overflow: visible;
   border: 0 !important;
   border-radius: 50%;
   background: transparent !important;
   box-shadow: none !important;
 }
-.habit-check::before, .habit-check::after {
+.habit-check::before,
+.habit-check::after {
   content: "";
-  display: block;
   position: absolute;
+  z-index: 0;
   inset: 0;
   border-radius: 50%;
   pointer-events: none;
 }
 .habit-check::before {
   background: #deded9;
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-width) - 1px), #000 calc(100% - var(--ring-width)));
-  mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-width) - 1px), #000 calc(100% - var(--ring-width)));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
 }
 .habit-check::after {
-  background: var(--habit-color, #78936f);
-  opacity: 0;
-  -webkit-mask: conic-gradient(from -90deg, #000 0 var(--progress, 0%), transparent var(--progress, 0%) 100%), radial-gradient(farthest-side, transparent calc(100% - var(--ring-width) - 1px), #000 calc(100% - var(--ring-width)));
+  background: repeating-linear-gradient(
+    135deg,
+    var(--habit-color, #78936f) 0 2px,
+    color-mix(in srgb, var(--habit-color, #78936f) 65%, white) 2px 4px,
+    var(--habit-color, #78936f) 4px 6px,
+    color-mix(in srgb, var(--habit-color, #78936f) 35%, white) 6px 8px
+  );
+  -webkit-mask:
+    conic-gradient(from -90deg, #000 0 var(--progress, 0%), transparent var(--progress, 0%) 100%),
+    radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
   -webkit-mask-composite: source-in;
-  mask: conic-gradient(from -90deg, #000 0 var(--progress, 0%), transparent var(--progress, 0%) 100%), radial-gradient(farthest-side, transparent calc(100% - var(--ring-width) - 1px), #000 calc(100% - var(--ring-width)));
+  mask:
+    conic-gradient(from -90deg, #000 0 var(--progress, 0%), transparent var(--progress, 0%) 100%),
+    radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
   mask-composite: intersect;
+  opacity: 0;
+  transition: opacity .18s ease;
 }
 .habit-check.is-completed::after { opacity: 1; }
+.habit-check::before { z-index: 0; }
 .habit-check > span { position: relative; z-index: 1; }
-@media (max-width: 520px) { .habit-check { --ring-width: 6px; } }
+.habit-check.is-completed {
+  background: transparent !important;
+  color: #394733;
+}
+@media (max-width: 520px) {
+  .habit-check::before,
+  .habit-check::after {
+    -webkit-mask:
+      radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+    mask:
+      radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  }
+  .habit-check.is-completed::after {
+    -webkit-mask:
+      conic-gradient(from -90deg, #000 0 var(--progress, 0%), transparent var(--progress, 0%) 100%),
+      radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+    -webkit-mask-composite: source-in;
+    mask:
+      conic-gradient(from -90deg, #000 0 var(--progress, 0%), transparent var(--progress, 0%) 100%),
+      radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+    mask-composite: intersect;
+  }
+}
