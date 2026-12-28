@@ -69,6 +69,7 @@ h1 {
 
 .tagline {
   margin: .2rem 0 0;
+  text-align: center;
 }
 
 .capacity-panel, .form-panel {

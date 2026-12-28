@@ -5,7 +5,7 @@ import { getSettings, getAllRecords } from "./database.js";
 const calendarRoot = document.querySelector("#year-calendar");
 const yearLabel = document.querySelector("#calendar-year");
 const dayPanel = document.querySelector("#day-habits-panel");
-const weekdayNames = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+const weekdayNames = ["ح", "ن", "ث", "ر", "خ", "ج", "س"];
 
 function dateKey(date) {
   const y = date.getFullYear();
