@@ -22,7 +22,19 @@
       
     </header>
 
-
+ <section class="capacity-panel" aria-labelledby="capacity-title">
+        <div class="capacity-panel-heading">
+          <div>
+            <h2 id="capacity-title">سعة العادات</h2>
+            <p class="capacity-caption">مساحتك الحالية للعادات النشطة.</p>
+          </div>
+          <span class="capacity-symbol" aria-hidden="true">◉</span>
+        </div>
+        <p id="capacity-summary" class="capacity-summary">جارٍ تحميل السعة...</p>
+        <div class="capacity-track" role="img" aria-label="نسبة العادات المستخدمة من السعة">
+          <span id="capacity-fill"></span>
+        </div>
+      </section>
     <div data-view="calendar">
       <section class="calendar-section" aria-labelledby="calendar-title">
         <div class="calendar-heading">
@@ -82,6 +94,7 @@
     </section>
 
     <section data-view="history" hidden class="history-section" aria-labelledby="history-title">
+      
       <div class="section-heading">
         <div>
           <h2 id="history-title">سجل التقييمات</h2>
@@ -92,19 +105,7 @@
         <p class="empty-state">جارٍ تحميل سجل التقييمات...</p>
       </div>
     
-    <section class="capacity-panel" aria-labelledby="capacity-title">
-        <div class="capacity-panel-heading">
-          <div>
-            <h2 id="capacity-title">سعة العادات</h2>
-            <p class="capacity-caption">مساحتك الحالية للعادات النشطة.</p>
-          </div>
-          <span class="capacity-symbol" aria-hidden="true">◉</span>
-        </div>
-        <p id="capacity-summary" class="capacity-summary">جارٍ تحميل السعة...</p>
-        <div class="capacity-track" role="img" aria-label="نسبة العادات المستخدمة من السعة">
-          <span id="capacity-fill"></span>
-        </div>
-      </section>
+   
 </section>
 
     <section class="form-panel" id="habit-form-panel" hidden aria-labelledby="form-title">
