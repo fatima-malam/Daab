@@ -2465,7 +2465,7 @@ body.archive-page .archive-calendar-section {
   pointer-events: none;
 }
 .habit-check::before {
-  background: #deded9;
+  background: color-mix(in srgb, var(--habit-color) 60, white);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
 }
