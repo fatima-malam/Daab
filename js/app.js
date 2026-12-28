@@ -139,9 +139,12 @@ async function renderHabit(habit, completed) {
     logButton.setAttribute("aria-pressed", String(completed));
     logButton.setAttribute("aria-label", completed ? "إلغاء إنجاز العادة لهذا اليوم" : "تسجيل إنجاز العادة لهذا اليوم");
     logButton.title = completed ? "تم الإنجاز اليوم — اضغطي للإلغاء" : "تسجيل إنجاز اليوم";
-    logButton.style.setProperty("--progress", `${progressPercent}%`);
-    logButton.innerHTML = `<span class="habit-progress-percent">${progressPercent}%</span><span class="habit-progress-days">${completedDays} من ${requiredDays} يوم</span>`;
+    logButton.innerHTML = `<span class="habit-progress-percent">${progressPercent}%</span>`;
     progress.append(logButton);
+    const days = document.createElement("span");
+    days.className = "habit-progress-days";
+    days.textContent = `${completedDays} من ${requiredDays} يوم`;
+    progress.append(days);
     if (isEstablishing) {
       const stage = document.createElement("span");
       stage.className = "habit-stage-label";
@@ -173,15 +176,12 @@ async function renderHabit(habit, completed) {
   menuItems.append(makeButton("حذف نهائي", "delete", "habit-menu-item danger"));
   menu.append(menuItems);
 
-  const top = document.createElement("div");
-  top.className = "habit-card-top";
-  top.append(progress, info, menu);
-  layout.append(top);
-
   const expandable = document.createElement("details");
   expandable.className = "habit-expand";
   const expandToggle = document.createElement("summary");
-  expandToggle.textContent = steps.length > 1 ? `الخطوات (${steps.length})` : "تفاصيل الخطوات";
+  expandToggle.setAttribute("aria-label", "عرض تفاصيل الخطوات");
+  expandToggle.title = "عرض تفاصيل الخطوات";
+  expandToggle.textContent = "⌄";
   expandable.append(expandToggle);
 
   const stepSection = document.createElement("section");
@@ -223,7 +223,15 @@ async function renderHabit(habit, completed) {
   }
   if (stepActions.childElementCount) stepSection.append(stepActions);
   expandable.append(stepSection);
-  layout.append(expandable);
+
+  const controls = document.createElement("div");
+  controls.className = "habit-card-controls";
+  controls.append(expandable, menu);
+
+  const top = document.createElement("div");
+  top.className = "habit-card-top";
+  top.append(progress, info, controls);
+  layout.append(top);
   card.append(layout);
   return card;
 }
