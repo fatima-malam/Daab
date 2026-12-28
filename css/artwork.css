@@ -1,92 +1,181 @@
 /* Sidebar, habit header, and month artwork. */
 
-/* Archive page: restore normal document scrolling without affecting the habit dashboard */
-body.archive-page {
-  height: auto;
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow-x: hidden;
-  overflow-y: auto;
+/* Temporary artwork placeholders */
+.image-placeholder {
+  display: block;
+  object-fit: cover;
+  background: #eeeae2;
 }
-body.archive-page .app-shell {
-  height: auto;
-  min-height: 100vh;
-  min-height: 100dvh;
-  max-width: none;
-  width: auto;
-  margin: 0;
-  padding: 1.25rem clamp(1rem, 2vw, 2rem) 3rem;
-  overflow: visible;
-}
-body.archive-page .archive-calendar-section {
+
+/* Sidebar artwork sits immediately above Settings. */
+.side-nav .sidebar-image {
   width: 100%;
-  box-sizing: border-box;
+  height: 150px;
+  margin-top: auto;
+  border: 1px solid #e7e0d6;
+  border-radius: 13px;
 }
 
-
-/* Evaluation history and habit capacity: clearer monthly summaries */
-.history-section { display: flex; flex-direction: column; gap: 1rem; }
-.history-section > .section-heading { margin-bottom: .15rem; }
-.capacity-panel {
-  width: min(100%, 620px);
-  margin: 0;
-  padding: 1.1rem 1.25rem;
+/* Capacity belongs to the calendar view and spans its full inner width. */
+.calendar-section > .capacity-panel {
+  display: block;
+  width: 100%;
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.15rem;
   border: 1px solid #e5e0d6;
-  border-radius: 16px;
+  border-radius: 14px;
   background: #fffefa;
 }
-.capacity-panel-heading {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+.calendar-section > .capacity-panel .capacity-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
-.capacity-panel-heading h2 { margin: 0; font-size: 1rem; }
-.capacity-panel-heading .capacity-caption {
-  margin: .2rem 0 0; color: #898477; font-size: .8rem;
+.calendar-section > .capacity-panel .capacity-summary {
+  margin-top: .7rem;
 }
-.capacity-symbol {
-  display: grid; place-items: center; flex: 0 0 2.4rem;
-  width: 2.4rem; height: 2.4rem; border-radius: 50%;
-  background: #edf1e9; color: #596b50; font-size: 1.25rem;
+
+/* Each month gets its own replaceable seasonal image area. */
+.month-card {
+  padding: .65rem;
 }
-.capacity-summary {
-  margin: .9rem 0 .5rem; color: #514e45; font-size: .9rem; font-weight: 700;
+.month-artwork {
+  position: relative;
+  min-height: 40px;
+  margin: -.65rem -.65rem .65rem;
+  overflow: hidden;
+  border-radius: 10px 10px 7px 7px;
+  background: #e9e4d9;
 }
-.capacity-track {
-  height: 9px; margin: 0; overflow: hidden;
-  border-radius: 99px; background: #eeeae2;
+.month-artwork .month-image {
+  width: 100%;
+  height: 40px;
 }
-.capacity-track span { border-radius: inherit; background: #8c9a7a; transition: width .25s ease; }
-.monthly-history-list { display: grid; gap: .9rem; margin-top: 0; }
-.history-card { padding: 1.1rem 1.2rem; border-radius: 15px; }
-.history-card-heading {
-  align-items: center; padding-bottom: .7rem; border-bottom: 1px solid #eeeae2;
+.month-artwork h4 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: .5rem;
+  color: #fffefa;
+  font-size: 1.05rem;
+  text-shadow: 0 1px 8px #292820a8;
+  background: linear-gradient(0deg, #29282055, #29282008 75%);
 }
-.history-card h3 { color: #39372f; font-size: 1.02rem; }
-.history-outcome {
-  padding: .25rem .6rem; border-radius: 99px;
-  background: #f7ece8; color: #a04438; font-size: .76rem; font-weight: 700;
+.month-weekdays, .month-days {
+  position: relative;
 }
-.history-outcome.is-passed { background: #edf1e9; color: #596b50; }
-.history-capacity { margin: .7rem 0 0; color: #777366; font-size: .82rem; }
-.history-results { gap: .75rem; margin-top: .8rem; padding: .8rem 0 0; }
-.history-results li.history-result {
-  display: grid; gap: .35rem; padding: .65rem .75rem;
-  border: 1px solid #eeeae2; border-radius: 10px; background: #fffefa;
+
+@media (max-width: 760px) {
+.month-artwork,
+  .month-artwork .month-image {
+    min-height: 72px;
+    height: 72px;
+  }
 }
-.history-result-heading {
-  display: flex; align-items: center; justify-content: space-between;
-  flex-wrap: wrap; gap: .35rem .75rem;
+
+
+/* Image layers integrated into their parent surfaces */
+.side-nav {
+  position: fixed;
+  isolation: isolate;
+  overflow: hidden;
 }
-.history-result-name { color: #39372f; font-size: .88rem; font-weight: 700; }
-.history-result-heading strong { font-size: .78rem; }
-.history-result-details { color: #898477; font-size: .77rem; }
-.history-result-track { height: 6px; overflow: hidden; border-radius: 99px; background: #eeeae2; }
-.history-result-track > span {
-  display: block; height: 100%; border-radius: inherit;
-  background: #b66a58; transition: width .2s ease;
+.side-nav .sidebar-image {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  width: 100%;
+  height: 34%;
+  min-height: 145px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  pointer-events: none;
 }
-.history-result-track.is-passed > span { background: #8c9a7a; }
+.side-nav > :not(.sidebar-image) {
+  position: relative;
+  z-index: 1;
+}
+
+/* The habits heading and tabs sit over the image within the same card. */
+.habits-section {
+  position: relative;
+  overflow: hidden;
+}
+.habits-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin: -1.4rem -1.4rem 1rem;
+  padding: 1.4rem 1.4rem .2rem;
+}
+.habits-hero .habits-image {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  pointer-events: none;
+}
+.habits-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg, #29282012 0%, #29282045 100%);
+  pointer-events: none;
+}
+.habits-hero .section-heading,
+.habits-hero .tabs {
+  position: relative;
+  z-index: 1;
+}
+.habits-hero .section-heading h2,
+.habits-hero .section-heading p {
+  color: #fffefa;
+  text-shadow: 0 1px 5px #29282080;
+}
+.habits-hero .tabs {
+  margin-top: 1rem;
+  border-bottom-color: #ffffff80;
+}
+.habits-hero .tab { color: #fffefa; }
+.habits-hero .tab.is-active { color: #fffefa; }
+.habits-hero .tab.is-active::after { background: #fffefa; }
+
 @media (max-width: 520px) {
-  .capacity-panel { padding: .95rem; }
-  .history-card { padding: .9rem; }
-  .history-card-heading { align-items: flex-start; }
+  .habits-hero {
+    min-height: 155px;
+    margin: -.8rem -.8rem .9rem;
+    padding: 1rem .8rem .15rem;
+  }
+}
+
+/* Month artwork is a full-width card header with the month title layered on top. */
+.month-artwork {
+  min-height: 46px;
+  margin: -.65rem -.65rem .7rem;
+  border-radius: 10px 10px 7px 7px;
+}
+.month-artwork .month-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.month-artwork h4 {
+  z-index: 1;
+  background: linear-gradient(0deg, #29282075, #29282012 85%);
+}
+@media (max-width: 760px) {
+  .month-artwork { min-height: 100px; }
 }
