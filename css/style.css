@@ -811,3 +811,147 @@ textarea {
   .side-nav button { padding: .4rem .6rem; font-size: .85rem; }
   .app-shell { margin: 0; padding: 1rem; }
 }
+
+
+/* Compact habit cards */
+.habit-list { gap: .7rem; }
+.habit-card {
+  padding: 1rem 1.1rem;
+  border-radius: 15px;
+  background: #fffefa;
+}
+.habit-card-layout { display: grid; gap: .15rem; }
+.habit-card-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.habit-check-area {
+  display: flex;
+  flex: 0 0 76px;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+}
+.habit-check {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 4px solid #deded9;
+  border-radius: 50%;
+  background: #f0f0ed;
+  color: white;
+  font-size: 1.65rem;
+  font-weight: 700;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+.habit-check:hover { border-color: #b8b8ae; transform: scale(1.04); }
+.habit-check.is-completed {
+  border-color: var(--habit-color, #78936f);
+  background: var(--habit-color, #78936f);
+}
+.habit-check:focus-visible { outline-offset: 4px; }
+.habit-stage-label {
+  color: #898477;
+  font-size: .7rem;
+  white-space: nowrap;
+}
+.habit-card-info { flex: 1; min-width: 0; }
+.habit-title-row {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+.habit-title-row h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  overflow-wrap: anywhere;
+}
+.habit-icon { font-size: 1.25rem; line-height: 1; }
+.habit-current-step {
+  margin: .25rem 0 0;
+  color: #596b50;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+.habit-meta {
+  margin: .25rem 0 0;
+  color: #999487;
+  font-size: .72rem;
+}
+.habit-menu { position: relative; align-self: flex-start; }
+.habit-menu > summary {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: #777366;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+  list-style: none;
+}
+.habit-menu > summary::-webkit-details-marker { display: none; }
+.habit-menu > summary:hover { background: #f0ede6; }
+.habit-menu-items {
+  position: absolute;
+  z-index: 4;
+  inset-block-start: 2.1rem;
+  inset-inline-end: 0;
+  display: grid;
+  min-width: 130px;
+  padding: .35rem;
+  border: 1px solid #e5e0d6;
+  border-radius: 10px;
+  background: #fffefa;
+  box-shadow: 0 8px 24px #29282018;
+}
+.habit-menu-item {
+  padding: .45rem .65rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #514e45;
+  text-align: right;
+  font-size: .82rem;
+}
+.habit-menu-item:hover { background: #f0ede6; }
+.habit-menu-item.danger { color: #a04438; }
+.habit-expand {
+  margin: .65rem 0 0 92px;
+  border-top: 1px solid #eeeae2;
+}
+.habit-expand > summary {
+  width: fit-content;
+  padding: .35rem 0 .1rem;
+  color: #777366;
+  cursor: pointer;
+  font-size: .78rem;
+  list-style: none;
+}
+.habit-expand > summary::-webkit-details-marker { display: none; }
+.habit-expand > summary::before {
+  content: "＋";
+  margin-inline-end: .35rem;
+  color: #718366;
+}
+.habit-expand[open] > summary::before { content: "−"; }
+.habit-expand .habit-steps {
+  margin-top: .25rem;
+  padding-top: .6rem;
+  border-top: 0;
+}
+.habit-expand .steps-list { gap: .55rem; }
+.habit-expand .step-item { align-items: center; }
+.habit-expand .step-item > button { margin-inline-start: auto; }
+.habit-expand .step-actions { margin-top: .7rem; }
+@media (max-width: 520px) {
+  .habit-card { padding: .8rem; }
+  .habit-card-top { gap: .55rem; }
+  .habit-check-area { flex-basis: 62px; }
+  .habit-check { width: 50px; height: 50px; border-width: 3px; }
+  .habit-expand { margin-inline-start: 70px; }
+}
