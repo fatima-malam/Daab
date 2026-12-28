@@ -7,6 +7,22 @@ const yearLabel = document.querySelector("#calendar-year");
 const dayPanel = document.querySelector("#day-habits-panel");
 const weekdayNames = ["ح", "ن", "ث", "ر", "خ", "ج", "س"];
 
+// مسار مستقل لكل شهر؛ استبدلي كل مسار بصورة الفصل/الموسم المناسبة لاحقًا.
+const monthImageSources = [
+  "قيد العمل.jpeg", // يناير
+  "قيد العمل.jpeg", // فبراير
+  "قيد العمل.jpeg", // مارس
+  "قيد العمل.jpeg", // أبريل
+  "قيد العمل.jpeg", // مايو
+  "قيد العمل.jpeg", // يونيو
+  "قيد العمل.jpeg", // يوليو
+  "قيد العمل.jpeg", // أغسطس
+  "قيد العمل.jpeg", // سبتمبر
+  "قيد العمل.jpeg", // أكتوبر
+  "قيد العمل.jpeg", // نوفمبر
+  "قيد العمل.jpeg", // ديسمبر
+];
+
 function dateKey(date) {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, "0");
@@ -158,7 +174,7 @@ async function renderCalendar(selectedDate = null) {
     monthArtwork.className = "month-artwork";
     const monthImage = document.createElement("img");
     monthImage.className = "image-placeholder month-image";
-    monthImage.src = "قيد العمل.jpeg";
+    monthImage.src = monthImageSources[month];
     monthImage.alt = `صورة شهر ${new Intl.DateTimeFormat("ar", { month: "long" }).format(new Date(year, month, 1))}`;
     monthImage.loading = "lazy";
     monthImage.decoding = "async";
