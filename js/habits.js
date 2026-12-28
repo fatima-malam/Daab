@@ -163,7 +163,7 @@ export async function updateHabit(habitId, changes) {
     const updatedHabit = {
       ...habit,
       title,
-      description,
+      description: Object.hasOwn(changes, "description") ? description : (habit.description ?? ""),
       color,
       icon,
       updatedAt: new Date().toISOString(),
