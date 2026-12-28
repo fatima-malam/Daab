@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <nav class="side-nav" aria-label="القائمة الرئيسية">
+  <nav class="side-nav surface-card" aria-label="القائمة الرئيسية">
     <strong class="side-brand">دأب</strong>
     <p class="tagline">خطوة صغيرة، واستمرار يصنع الفرق.</p>
     <br>
@@ -22,15 +22,6 @@
       
     </header>
 
-    <details class="capacity-panel" aria-labelledby="capacity-title"><summary>◉ <span>سعة العادات</span></summary>
-      <div>
-        <h2 id="capacity-title">مساحتك للعادات</h2>
-        <p id="capacity-summary">جارٍ تحميل السعة...</p>
-      </div>
-      <div class="capacity-track" aria-hidden="true">
-        <span id="capacity-fill"></span>
-      </div>
-    </details>
 
     <div data-view="calendar">
       <section class="calendar-section" aria-labelledby="calendar-title">
@@ -45,7 +36,7 @@
       </section>
     </div>
 
-    <section data-view="habits" hidden class="habits-section" aria-labelledby="habits-title">
+    <section data-view="habits" hidden class="habits-section surface-card" aria-labelledby="habits-title">
       <div class="section-heading">
         <div>
           <h2 id="habits-title">العادات</h2>
@@ -100,7 +91,17 @@
       <div id="monthly-history-list" class="monthly-history-list">
         <p class="empty-state">جارٍ تحميل سجل التقييمات...</p>
       </div>
-    </section>
+    
+    <details class="capacity-panel" aria-labelledby="capacity-title"><summary>◉ <span>سعة العادات</span></summary>
+      <div>
+        <h2 id="capacity-title">مساحتك للعادات</h2>
+        <p id="capacity-summary">جارٍ تحميل السعة...</p>
+      </div>
+      <div class="capacity-track" aria-hidden="true">
+        <span id="capacity-fill"></span>
+      </div>
+    </details>
+</section>
 
     <section class="form-panel" id="habit-form-panel" hidden aria-labelledby="form-title">
       <div class="section-heading">
@@ -112,8 +113,6 @@
         <input id="habit-title" name="title" type="text" maxlength="100" required placeholder="مثال: القراءة">
         <label for="habit-icon">أيقونة العادة (اختياري)</label>
         <input id="habit-icon" name="icon" type="text" maxlength="8" placeholder="مثال: 📚" autocomplete="off">
-        <label for="habit-description">وصف (اختياري)</label>
-        <textarea id="habit-description" name="description" rows="3" maxlength="500" placeholder="ما الذي تريدين الالتزام به؟"></textarea>
         <label for="habit-color">لون العادة في التقويم</label>
         <div class="habit-color-control"><input id="habit-color" name="color" type="color" value="#78936f"><span>اختاري لونًا يميز هذه العادة.</span></div>
         <div class="form-actions">
