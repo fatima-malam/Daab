@@ -2205,10 +2205,7 @@ body.archive-page .archive-calendar-section {
 }
 
 @media (max-width: 760px) {
-  .side-nav .sidebar-image {
-    height: 105px;
-  }
-  .month-artwork,
+.month-artwork,
   .month-artwork .month-image {
     min-height: 72px;
     height: 72px;
