@@ -1877,3 +1877,56 @@ body {
     font-size: 1.2rem;
   }
 }
+
+
+/* Habit-colored steps and a clearly hollow progress ring */
+.habit-expand {
+  background: color-mix(in srgb, var(--habit-color) 8%, #fffefa);
+}
+.habit-expand > summary {
+  color: color-mix(in srgb, var(--habit-color) 72%, #fffefa);
+  border-color: color-mix(in srgb, var(--habit-color) 24%, #e7e0d6);
+}
+.habit-expand .step-item > span {
+  color: color-mix(in srgb, var(--habit-color) 72%, #fffefa);
+}
+.habit-expand .step-item.is-current > span {
+  color: color-mix(in srgb, var(--habit-color) 86%, #292820);
+}
+.habit-expand .current-step-label {
+  background: color-mix(in srgb, var(--habit-color) 13%, #fffefa);
+  color: color-mix(in srgb, var(--habit-color) 82%, #292820);
+}
+.habit-expand .steps-empty {
+  color: color-mix(in srgb, var(--habit-color) 68%, #777366);
+}
+.habit-check {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 50%;
+  background: conic-gradient(#deded9 0deg 360deg) !important;
+}
+.habit-check.is-completed {
+  background: conic-gradient(
+    var(--habit-color) 0 var(--progress, 0%),
+    #deded9 var(--progress, 0%) 100%
+  ) !important;
+}
+.habit-check::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 11px;
+  border-radius: 50%;
+  background: #fffefa !important;
+  pointer-events: none;
+}
+.habit-check > span {
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 520px) {
+  .habit-check::before { inset: 9px; }
+}
