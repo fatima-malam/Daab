@@ -15,6 +15,7 @@
     <button type="button" data-page="calendar" aria-current="page">التقويم</button>
     <button type="button" data-page="habits">العادات</button>
     <button type="button" data-page="history">سجل التقييمات</button>
+    <img class="image-placeholder sidebar-image" src="قيد العمل.jpeg" alt="مساحة صورة القائمة الجانبية" loading="lazy" decoding="async">
     <button type="button" data-page="settings">الإعدادات</button>
   </nav>
   <main class="app-shell">
@@ -22,21 +23,21 @@
       
     </header>
 
- <section class="capacity-panel" aria-labelledby="capacity-title">
-        <div class="capacity-panel-heading">
-          <div>
-            <h2 id="capacity-title">سعة العادات</h2>
-            <p class="capacity-caption">مساحتك الحالية للعادات النشطة.</p>
-          </div>
-          <span class="capacity-symbol" aria-hidden="true">◉</span>
-        </div>
-        <p id="capacity-summary" class="capacity-summary">جارٍ تحميل السعة...</p>
-        <div class="capacity-track" role="img" aria-label="نسبة العادات المستخدمة من السعة">
-          <span id="capacity-fill"></span>
-        </div>
-      </section>
     <div data-view="calendar">
       <section class="calendar-section" aria-labelledby="calendar-title">
+        <section class="capacity-panel" aria-labelledby="capacity-title">
+          <div class="capacity-panel-heading">
+            <div>
+              <h2 id="capacity-title">سعة العادات</h2>
+              <p class="capacity-caption">مساحتك الحالية للعادات النشطة.</p>
+            </div>
+            <span class="capacity-symbol" aria-hidden="true">◉</span>
+          </div>
+          <p id="capacity-summary" class="capacity-summary">جارٍ تحميل السعة...</p>
+          <div class="capacity-track" role="img" aria-label="نسبة العادات المستخدمة من السعة">
+            <span id="capacity-fill"></span>
+          </div>
+        </section>
         <div class="calendar-heading">
           <div><h3 id="calendar-title">تقويم العادات</h3><p>اختاري يومًا لمراجعة إنجازاتك وتسجيلها.</p></div>
           <strong id="calendar-year"></strong>
@@ -55,6 +56,8 @@
         </div>
         <button class="button button-primary" id="add-habit-button" type="button">إضافة عادة</button>
       </div>
+
+      <img class="image-placeholder habits-image" src="قيد العمل.jpeg" alt="مساحة صورة قسم العادات" loading="lazy" decoding="async">
 
       <div class="tabs" role="tablist" aria-label="عرض العادات">
         <button class="tab is-active" id="active-tab" type="button" role="tab" aria-selected="true">النشطة</button>
