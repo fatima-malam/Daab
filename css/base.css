@@ -1,4 +1,4 @@
-/* Base styles, forms, history, steps, and settings. Keep import order from style.css. */
+/* Base styles, forms, history, steps, and settings. */
 
 * {
   box-sizing: border-box;
@@ -326,6 +326,8 @@ textarea {
   }
 }
 
+@media (max-width: 520px) {
+}
 
 
 .history-section {
@@ -515,7 +517,3 @@ textarea {
     width: 100%;
   }
 }
-
-
-/* Habit calendar */
-.calendar-section {
