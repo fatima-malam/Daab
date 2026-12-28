@@ -130,7 +130,7 @@ async function renderHabit(habit, completed) {
   info.append(meta);
 
   const progress = document.createElement("div");
-  progress.className = "habit-check-area";
+  progress.className = completed ? "habit-check-area is-completed" : "habit-check-area";
   if (habit.status === "active") {
     const logButton = document.createElement("button");
     logButton.type = "button";
@@ -139,7 +139,7 @@ async function renderHabit(habit, completed) {
     logButton.setAttribute("aria-pressed", String(completed));
     logButton.setAttribute("aria-label", completed ? "إلغاء إنجاز العادة لهذا اليوم" : "تسجيل إنجاز العادة لهذا اليوم");
     logButton.title = completed ? "تم الإنجاز اليوم — اضغطي للإلغاء" : "تسجيل إنجاز اليوم";
-    logButton.innerHTML = `<span class="habit-progress-percent">${progressPercent}%</span>`;
+    logButton.innerHTML = `<span class="habit-progress-percent">${progressPercent}%</span><span class="habit-progress-track" aria-hidden="true"><span style="width: ${progressPercent}%"></span></span>`;
     progress.append(logButton);
     const days = document.createElement("span");
     days.className = "habit-progress-days";
