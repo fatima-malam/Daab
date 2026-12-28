@@ -2006,3 +2006,29 @@ body {
 .habit-card-info > .habit-expand[open] {
   background: color-mix(in srgb, var(--habit-color) 8%, #fffefa);
 }
+
+
+/* Keep the expanded steps panel constrained by the card at every viewport width */
+.habit-card-layout,
+.habit-card-top,
+.habit-card-info {
+  min-width: 0;
+}
+.habit-card-info {
+  flex: 1 1 0%;
+  width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.habit-card-info > .habit-expand,
+.habit-card-info > .habit-expand .habit-steps {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.habit-card-info > .habit-expand .steps-list,
+.habit-card-info > .habit-expand .step-item {
+  min-width: 0;
+  max-width: 100%;
+}
