@@ -2210,3 +2210,92 @@ body.archive-page .archive-calendar-section {
   .history-card { padding: .9rem; }
   .history-card-heading { align-items: flex-start; }
 }
+
+
+/* Temporary artwork placeholders */
+.image-placeholder {
+  display: block;
+  object-fit: cover;
+  background: #eeeae2;
+}
+
+/* Sidebar artwork sits immediately above Settings. */
+.side-nav .sidebar-image {
+  width: 100%;
+  height: 150px;
+  margin-top: auto;
+  border: 1px solid #e7e0d6;
+  border-radius: 13px;
+}
+
+/* Habit section artwork sits between its heading and the Active/Archive tabs. */
+.habits-section .habits-image {
+  width: 100%;
+  height: clamp(120px, 18vw, 210px);
+  margin-top: 1.15rem;
+  border: 1px solid #e7e0d6;
+  border-radius: 14px;
+}
+
+/* Capacity belongs to the calendar view and spans its full inner width. */
+.calendar-section > .capacity-panel {
+  display: block;
+  width: 100%;
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid #e5e0d6;
+  border-radius: 14px;
+  background: #fffefa;
+}
+.calendar-section > .capacity-panel .capacity-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.calendar-section > .capacity-panel .capacity-summary {
+  margin-top: .7rem;
+}
+
+/* Each month gets its own replaceable seasonal image area. */
+.month-card {
+  padding: .65rem;
+}
+.month-artwork {
+  position: relative;
+  min-height: 88px;
+  margin: -.65rem -.65rem .65rem;
+  overflow: hidden;
+  border-radius: 10px 10px 7px 7px;
+  background: #e9e4d9;
+}
+.month-artwork .month-image {
+  width: 100%;
+  height: 88px;
+}
+.month-artwork h4 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: .5rem;
+  color: #fffefa;
+  font-size: 1.05rem;
+  text-shadow: 0 1px 8px #292820a8;
+  background: linear-gradient(0deg, #29282055, #29282008 75%);
+}
+.month-weekdays, .month-days {
+  position: relative;
+}
+
+@media (max-width: 760px) {
+  .side-nav .sidebar-image {
+    height: 105px;
+  }
+  .month-artwork,
+  .month-artwork .month-image {
+    min-height: 72px;
+    height: 72px;
+  }
+}
