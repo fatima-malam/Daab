@@ -22,6 +22,7 @@ const formTitle = document.querySelector("#form-title");
 const titleInput = document.querySelector("#habit-title");
 const descriptionInput = document.querySelector("#habit-description");
 const colorInput = document.querySelector("#habit-color");
+const iconInput = document.querySelector("#habit-icon");
 const saveButton = document.querySelector("#save-habit-button");
 const addButton = document.querySelector("#add-habit-button");
 const activeTab = document.querySelector("#active-tab");
@@ -75,31 +76,7 @@ async function renderHabit(habit, completed) {
   const card = document.createElement("article");
   card.className = "habit-card";
   card.dataset.habitId = habit.id;
-
-  const top = document.createElement("div");
-  top.className = "habit-card-top";
-
-  const details = document.createElement("div");
-  const title = document.createElement("h3");
-  title.textContent = habit.title;
-  details.append(title);
-
-  if (habit.description) {
-    const description = document.createElement("p");
-    description.className = "habit-description";
-    description.textContent = habit.description;
-    details.append(description);
-  }
-
-  const meta = document.createElement("p");
-  meta.className = "habit-meta";
-  meta.textContent =
-    habit.status === "archived"
-      ? `مؤرشفة في ${new Intl.DateTimeFormat("ar", { dateStyle: "medium" }).format(new Date(habit.archivedAt))}`
-      : `بدأت في ${formatDate(habit.startedOn)} · يبدأ تقييمها من ${formatDate(habit.evaluationStartsOn)}`;
-  details.append(meta);
-  top.append(details);
-  card.append(top);
+  card.style.setProperty("--habit-color", habit.color || "#78936f");
 
   const steps = await getStepsForHabit(habit.id);
   const results = await getRecordsByIndex("monthlyResults", "by-habit", habit.id);
@@ -107,13 +84,102 @@ async function renderHabit(habit, completed) {
   const hasUnusedPassedCycle = results.some(
     (result) => result.passed && !usedCycleIds.has(result.cycleId),
   );
+  const currentStep = steps.find((step) => step.isCurrent);
+  const isEstablishing = habit.status === "active" && selectedDate < habit.evaluationStartsOn;
+
+  const layout = document.createElement("div");
+  layout.className = "habit-card-layout";
+
+  const info = document.createElement("div");
+  info.className = "habit-card-info";
+  const heading = document.createElement("div");
+  heading.className = "habit-title-row";
+  if (habit.icon) {
+    const icon = document.createElement("span");
+    icon.className = "habit-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = habit.icon;
+    heading.append(icon);
+  }
+  const title = document.createElement("h3");
+  title.textContent = habit.title;
+  heading.append(title);
+  info.append(heading);
+
+  const current = document.createElement("p");
+  current.className = "habit-current-step";
+  if (currentStep) {
+    current.textContent = currentStep.title;
+  } else if (habit.status === "active") {
+    current.textContent = "تتابعين العادة مباشرة";
+  } else {
+    current.textContent = "لا توجد خطوة حالية";
+  }
+  info.append(current);
+
+  const meta = document.createElement("p");
+  meta.className = "habit-meta";
+  meta.textContent = habit.status === "archived"
+    ? `مؤرشفة في ${new Intl.DateTimeFormat("ar", { dateStyle: "medium" }).format(new Date(habit.archivedAt))}`
+    : `بدأت في ${formatDate(habit.startedOn)}`;
+  info.append(meta);
+
+  const progress = document.createElement("div");
+  progress.className = "habit-check-area";
+  if (habit.status === "active") {
+    const logButton = document.createElement("button");
+    logButton.type = "button";
+    logButton.className = completed ? "habit-check is-completed" : "habit-check";
+    logButton.dataset.action = "toggle-log";
+    logButton.setAttribute("aria-pressed", String(completed));
+    logButton.setAttribute("aria-label", completed ? "إلغاء إنجاز العادة لهذا اليوم" : "تسجيل إنجاز العادة لهذا اليوم");
+    logButton.title = completed ? "تم الإنجاز اليوم — اضغطي للإلغاء" : "تسجيل إنجاز اليوم";
+    logButton.textContent = completed ? "✓" : "";
+    progress.append(logButton);
+    if (isEstablishing) {
+      const stage = document.createElement("span");
+      stage.className = "habit-stage-label";
+      stage.textContent = "مرحلة التأسيس";
+      progress.append(stage);
+    }
+  } else {
+    const archivedLabel = document.createElement("span");
+    archivedLabel.className = "habit-stage-label";
+    archivedLabel.textContent = "مؤرشفة";
+    progress.append(archivedLabel);
+  }
+
+  const menu = document.createElement("details");
+  menu.className = "habit-menu";
+  const menuToggle = document.createElement("summary");
+  menuToggle.setAttribute("aria-label", "إجراءات العادة");
+  menuToggle.title = "إجراءات العادة";
+  menuToggle.textContent = "⋯";
+  menu.append(menuToggle);
+  const menuItems = document.createElement("div");
+  menuItems.className = "habit-menu-items";
+  if (habit.status === "active") {
+    menuItems.append(makeButton("تعديل", "edit", "habit-menu-item"));
+    menuItems.append(makeButton("أرشفة", "archive", "habit-menu-item"));
+  } else {
+    menuItems.append(makeButton("استعادة", "restore", "habit-menu-item"));
+  }
+  menuItems.append(makeButton("حذف نهائي", "delete", "habit-menu-item danger"));
+  menu.append(menuItems);
+
+  const top = document.createElement("div");
+  top.className = "habit-card-top";
+  top.append(progress, info, menu);
+  layout.append(top);
+
+  const expandable = document.createElement("details");
+  expandable.className = "habit-expand";
+  const expandToggle = document.createElement("summary");
+  expandToggle.textContent = steps.length > 1 ? `الخطوات (${steps.length})` : "تفاصيل الخطوات";
+  expandable.append(expandToggle);
 
   const stepSection = document.createElement("section");
   stepSection.className = "habit-steps";
-  const stepHeading = document.createElement("h4");
-  stepHeading.textContent = "خطوات العادة";
-  stepSection.append(stepHeading);
-
   if (!steps.length) {
     const emptySteps = document.createElement("p");
     emptySteps.className = "steps-empty";
@@ -131,7 +197,7 @@ async function renderHabit(habit, completed) {
       if (step.isCurrent) {
         const currentLabel = document.createElement("strong");
         currentLabel.className = "current-step-label";
-        currentLabel.textContent = "الخطوة الحالية";
+        currentLabel.textContent = "الحالية";
         item.append(currentLabel);
       }
       const editStepButton = makeButton("تعديل", "edit-step");
@@ -150,34 +216,9 @@ async function renderHabit(habit, completed) {
     stepActions.append(makeButton("إضافة خطوة تالية", "add-next-step"));
   }
   if (stepActions.childElementCount) stepSection.append(stepActions);
-  card.append(stepSection);
-
-  const actions = document.createElement("div");
-  actions.className = "habit-actions";
-
-  if (habit.status === "active") {
-    const logButton = makeButton(
-      completed ? "تم الإنجاز ✓" : "تسجيل الإنجاز",
-      "toggle-log",
-      completed
-        ? "small-button completion-button is-completed"
-        : "small-button completion-button",
-    );
-    logButton.setAttribute("aria-pressed", String(completed));
-    actions.append(logButton);
-  }
-
-  if (habit.status === "active") {
-    actions.append(
-      makeButton("تعديل", "edit"),
-      makeButton("أرشفة", "archive"),
-    );
-  } else {
-    actions.append(makeButton("استعادة", "restore"));
-  }
-
-  actions.append(makeButton("حذف نهائي", "delete", "small-button danger"));
-  card.append(actions);
+  expandable.append(stepSection);
+  layout.append(expandable);
+  card.append(layout);
   return card;
 }
 
@@ -323,6 +364,7 @@ function openForm(habit = null) {
   titleInput.value = habit?.title ?? "";
   descriptionInput.value = habit?.description ?? "";
   colorInput.value = habit?.color ?? "#78936f";
+  iconInput.value = habit?.icon ?? "";
   formPanel.hidden = false;
   titleInput.focus();
   formPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -369,6 +411,7 @@ async function handleFormSubmit(event) {
       title: titleInput.value,
       description: descriptionInput.value,
       color: colorInput.value,
+      icon: iconInput.value.trim(),
     };
 
     if (editingHabitId) {
