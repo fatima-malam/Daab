@@ -99,21 +99,6 @@ export async function createHabit(input) {
   }
 }
 
-export async function getHabit(habitId) {
-  const db = await openDatabase();
-
-  try {
-    const transaction = db.transaction("habits", "readonly");
-    const completed = completeTransaction(transaction);
-    const result = await requestValue(
-      transaction.objectStore("habits").get(habitId),
-    );
-    await completed;
-    return result ?? null;
-  } finally {
-    db.close();
-  }
-}
 
 export async function getHabits({ status = "active" } = {}) {
   if (!["active", "archived", "all"].includes(status)) {
