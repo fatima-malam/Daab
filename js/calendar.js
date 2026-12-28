@@ -53,6 +53,8 @@ function makeDayCell(date, habits, completedIds, selectedDate, maxDate) {
   button.disabled = key > maxDate;
   if (key === selectedDate) button.classList.add("is-selected");
   if (key === maxDate) button.classList.add("is-today");
+  if (completedIds.size > 0) button.classList.add("has-completions");
+  if (habits.length > 0 && completedIds.size === habits.length) button.classList.add("is-fully-completed");
 
   const number = document.createElement("span");
   number.className = "day-number";
@@ -69,7 +71,8 @@ function makeDayCell(date, habits, completedIds, selectedDate, maxDate) {
     dots.append(dot);
   }
   button.append(dots);
-  button.setAttribute("aria-label", `${formatArabicDate(key)}، ${completedIds.size} من ${habits.length} عادات منجزة`);
+  const completionState = habits.length > 0 && completedIds.size === habits.length ? "، جميع العادات منجزة" : completedIds.size > 0 ? "، إنجازات مسجلة" : "، لا توجد إنجازات مسجلة";
+  button.setAttribute("aria-label", `${formatArabicDate(key)}، ${completedIds.size} من ${habits.length} عادات منجزة${completionState}`);
   return button;
 }
 
@@ -81,12 +84,14 @@ async function openDayPanel(date, habits, maxDate) {
   const heading = document.createElement("div");
   heading.className = "day-panel-heading";
   const title = document.createElement("h4");
+  title.id = "day-panel-title";
   title.textContent = formatArabicDate(date);
   const close = document.createElement("button");
   close.type = "button";
   close.textContent = "×";
   close.setAttribute("aria-label", "إغلاق");
-  close.addEventListener("click", () => { dayPanel.hidden = true; });
+  close.className = "day-panel-close";
+  close.addEventListener("click", () => dayPanel.close());
   heading.append(title, close);
   dayPanel.append(heading);
 
@@ -131,7 +136,7 @@ async function openDayPanel(date, habits, maxDate) {
     }
     dayPanel.append(list);
   }
-  dayPanel.hidden = false;
+  if (!dayPanel.open) dayPanel.showModal();
 }
 
 async function renderCalendar(selectedDate = null) {
@@ -211,6 +216,10 @@ async function renderCalendar(selectedDate = null) {
     calendarRoot.append(card);
   }
 }
+
+dayPanel.addEventListener("click", event => {
+  if (event.target === dayPanel) dayPanel.close();
+});
 
 calendarRoot.addEventListener("click", async event => {
   const day = event.target.closest("button[data-date]");
