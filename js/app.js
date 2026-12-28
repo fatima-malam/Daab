@@ -141,17 +141,17 @@ async function renderHabit(habit, completed) {
     logButton.setAttribute("aria-label", completed ? "إلغاء إنجاز العادة لهذا اليوم" : "تسجيل إنجاز العادة لهذا اليوم");
     logButton.title = completed ? "تم الإنجاز اليوم — اضغطي للإلغاء" : "تسجيل إنجاز اليوم";
     logButton.innerHTML = `<span class="habit-progress-percent">${progressPercent}%</span>`;
-    progress.append(logButton);
     const days = document.createElement("span");
     days.className = "habit-progress-days";
     days.textContent = `${completedDays} من ${requiredDays} يوم`;
-    progress.append(days);
+    logButton.append(days);
     if (isEstablishing) {
       const stage = document.createElement("span");
       stage.className = "habit-stage-label";
       stage.textContent = "مرحلة التأسيس";
-      progress.append(stage);
+      logButton.append(stage);
     }
+    progress.append(logButton);
   } else {
     const archivedLabel = document.createElement("span");
     archivedLabel.className = "habit-stage-label";
