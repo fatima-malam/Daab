@@ -2088,3 +2088,33 @@ body {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* Let each habit card grow with its expanded steps, regardless of list length */
+.habit-list {
+  grid-auto-rows: max-content;
+}
+.habit-list > .habit-card {
+  height: auto;
+  min-height: 118px;
+  align-self: start;
+}
+.habit-card-layout {
+  height: auto;
+  min-height: 0;
+}
+.habit-card-top {
+  height: auto;
+  min-height: 118px;
+  align-items: stretch;
+}
+.habit-card-info {
+  align-self: stretch;
+  height: auto;
+  min-height: 0;
+}
+@media (max-width: 520px) {
+  .habit-list > .habit-card,
+  .habit-card-top {
+    min-height: 104px;
+  }
+}
