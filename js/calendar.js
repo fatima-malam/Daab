@@ -152,9 +152,21 @@ async function renderCalendar(selectedDate = null) {
   for (let month = currentMonth; month >= quarterStartMonth; month--) {
     const card = document.createElement("section");
     card.className = "month-card";
+    card.dataset.month = String(month + 1).padStart(2, "0");
+
+    const monthArtwork = document.createElement("div");
+    monthArtwork.className = "month-artwork";
+    const monthImage = document.createElement("img");
+    monthImage.className = "image-placeholder month-image";
+    monthImage.src = "قيد العمل.jpeg";
+    monthImage.alt = `صورة شهر ${new Intl.DateTimeFormat("ar", { month: "long" }).format(new Date(year, month, 1))}`;
+    monthImage.loading = "lazy";
+    monthImage.decoding = "async";
+
     const title = document.createElement("h4");
     title.textContent = new Intl.DateTimeFormat("ar", { month: "long" }).format(new Date(year, month, 1));
-    card.append(title);
+    monthArtwork.append(monthImage, title);
+    card.append(monthArtwork);
 
     const weekdays = document.createElement("div");
     weekdays.className = "month-weekdays";
