@@ -1533,3 +1533,39 @@ body { background: #f4f1eb; }
   .habit-expand { margin-top: .4rem; }
   .habit-menu-items { min-width: 135px; }
 }
+
+
+/* Requested final behavior: neutral ring until today's completion, dropdown below */
+.habit-check {
+  background: conic-gradient(#deded9 100%, #deded9 0) !important;
+  border: 0;
+  box-shadow: inset 0 0 0 6px #deded9;
+}
+.habit-check::before {
+  inset: 6px;
+  background: #fffefa;
+}
+.habit-check.is-completed {
+  background: conic-gradient(var(--habit-color) var(--progress, 0%), #deded9 0) !important;
+  box-shadow: none;
+}
+.habit-check.is-completed::before {
+  background: #fffefa;
+}
+.habit-card:has(.habit-menu[open]) {
+  position: relative;
+  z-index: 100;
+}
+.habit-card-controls:has(.habit-menu[open]) {
+  z-index: 101;
+}
+.habit-menu {
+  position: relative;
+  z-index: 102;
+}
+.habit-menu-items {
+  top: calc(100% + .45rem) !important;
+  bottom: auto !important;
+  inset-inline-end: 0;
+  z-index: 103;
+}
