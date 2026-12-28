@@ -1,6 +1,9 @@
-/* Habit cards and controls foundations. Keep import order from style.css. */
+/* Habit card foundations and controls. */
 
-padding: 1rem 1.1rem;
+/* Compact habit cards */
+.habit-list { gap: .7rem; }
+.habit-card {
+  padding: 1rem 1.1rem;
   border-radius: 15px;
   background: #fffefa;
 }
@@ -139,8 +142,3 @@ padding: 1rem 1.1rem;
   .habit-check { width: 50px; height: 50px; border-width: 3px; }
   .habit-expand { margin-inline-start: 70px; }
 }
-
-
-/* Refined habit page surfaces and progress rings */
-:root { --surface-radius: 18px; }
-body { background: #f4f1eb; }
