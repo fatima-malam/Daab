@@ -50,19 +50,18 @@
     </div>
 
     <section data-view="habits" hidden class="habits-section surface-card" aria-labelledby="habits-title">
-      <img class="image-placeholder habits-image" src="قيد العمل.jpeg" alt="مساحة صورة قسم العادات" loading="lazy" decoding="async">
-      <div class="section-heading">
-        <div>
-          <h2 id="habits-title">العادات</h2>
+      <div class="habits-hero">
+        <img class="image-placeholder habits-image" src="قيد العمل.jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <div class="section-heading">
+          <div>
+            <h2 id="habits-title">العادات</h2>
+          </div>
+          <button class="button button-primary" id="add-habit-button" type="button">إضافة عادة</button>
         </div>
-        <button class="button button-primary" id="add-habit-button" type="button">إضافة عادة</button>
-      </div>
-
-      
-
-      <div class="tabs" role="tablist" aria-label="عرض العادات">
+        <div class="tabs" role="tablist" aria-label="عرض العادات">
         <button class="tab is-active" id="active-tab" type="button" role="tab" aria-selected="true">النشطة</button>
         <button class="tab" id="archived-tab" type="button" role="tab" aria-selected="false">الأرشيف</button>
+        </div>
       </div>
 
       <p id="status" class="status-message" role="status" aria-live="polite"></p>
