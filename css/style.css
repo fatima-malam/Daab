@@ -2446,7 +2446,8 @@ body.archive-page .archive-calendar-section {
 
 
 
-/* Habit progress: neutral before logging, pale remainder after logging. */
+
+/* Single-color hollow habit progress ring. */
 .habit-check {
   --ring-width: 7px;
   position: relative;
@@ -2463,14 +2464,11 @@ body.archive-page .archive-calendar-section {
   inset: 0;
   border-radius: 50%;
   pointer-events: none;
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-width) - 1px), #000 calc(100% - var(--ring-width)));
-  mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-width) - 1px), #000 calc(100% - var(--ring-width)));
 }
 .habit-check::before {
   background: #deded9;
-}
-.habit-check.is-completed::before {
-  background: color-mix(in srgb, var(--habit-color, #78936f) 35%, white);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-width) - 1px), #000 calc(100% - var(--ring-width)));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-width) - 1px), #000 calc(100% - var(--ring-width)));
 }
 .habit-check::after {
   background: var(--habit-color, #78936f);
@@ -2482,7 +2480,4 @@ body.archive-page .archive-calendar-section {
 }
 .habit-check.is-completed::after { opacity: 1; }
 .habit-check > span { position: relative; z-index: 1; }
-.habit-check.is-completed { color: #394733; }
-@media (max-width: 520px) {
-  .habit-check { --ring-width: 6px; }
-}
+@media (max-width: 520px) { .habit-check { --ring-width: 6px; } }
