@@ -91,15 +91,17 @@ function renderCalendar(year) {
       );
       const completedIds = logsByDate.get(key) || new Set();
       for(const habit of habitsOnDate){
-        if (!completedIds.has(habit.id)) continue;
         const dot=document.createElement("i");
-        dot.className="habit-dot is-done";
+        dot.className=completedIds.has(habit.id) ? "habit-dot is-done" : "habit-dot";
         dot.style.setProperty("--habit-color",habit.color||"#78936f");
         dots.append(dot);
       }
       button.append(dots);
-      const completed=completedIds.size;
-      button.setAttribute("aria-label", `${day}، ${completed} إنجازات`);
+      const completed = habitsOnDate.filter(habit => completedIds.has(habit.id)).length;
+      if (completed > 0) button.classList.add("has-completions");
+      if (habitsOnDate.length > 0 && completed === habitsOnDate.length) button.classList.add("is-fully-completed");
+      const completionState = habitsOnDate.length > 0 && completed === habitsOnDate.length ? "جميع العادات منجزة" : completed > 0 ? "إنجازات مسجلة" : "لا توجد إنجازات مسجلة";
+      button.setAttribute("aria-label", `${day}، ${completed} من ${habitsOnDate.length} عادات، ${completionState}`);
       grid.append(button);
     }
     card.append(grid);
