@@ -1431,3 +1431,105 @@ body { background: #f4f1eb; }
   .habit-expand { margin-inline: .65rem; }
   .habit-menu-items { min-width: 135px; }
 }
+
+
+/* Final habit card adjustments: circular progress, inline expandable steps, and layered menus */
+.habit-card { position: relative; overflow: visible; }
+.habit-check-area {
+  flex: 0 0 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  gap: .3rem;
+  padding: .85rem .65rem;
+}
+.habit-check {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  min-height: 68px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--habit-color) var(--progress, 0%), #deded9 0);
+  color: #514e45;
+  box-shadow: none;
+  isolation: isolate;
+}
+.habit-check::before {
+  position: absolute;
+  z-index: -1;
+  inset: 6px;
+  border-radius: 50%;
+  background: #fffefa;
+  content: "";
+}
+.habit-check.is-completed::before {
+  background: color-mix(in srgb, var(--habit-color) 13%, #fffefa);
+}
+.habit-check.is-completed {
+  color: #394733;
+  background: conic-gradient(var(--habit-color) var(--progress, 0%), #deded9 0);
+}
+.habit-check:hover { transform: scale(1.035); }
+.habit-progress-percent { font-size: 1rem; font-weight: 800; line-height: 1; }
+.habit-progress-days,
+.habit-stage-label { font-size: .66rem; white-space: nowrap; }
+.habit-card-info { padding: 1rem 4.5rem 1rem 1rem; }
+.habit-expand {
+  position: static;
+  display: block;
+  width: 100%;
+  margin: .45rem 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.habit-expand > summary {
+  display: block;
+  width: fit-content;
+  padding: .2rem 0;
+  color: #777366;
+  cursor: pointer;
+  font-size: .78rem;
+}
+.habit-expand > summary::before {
+  content: "＋";
+  margin-inline-end: .35rem;
+  color: #718366;
+}
+.habit-expand[open] > summary::before { content: "−"; }
+.habit-expand .habit-steps {
+  position: static;
+  width: 100%;
+  max-height: none;
+  overflow: visible;
+  margin: .35rem 0 0;
+  padding: .75rem .9rem;
+  border: 0;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--habit-color) 10%, #fffefa);
+  box-shadow: none;
+}
+.habit-card:has(.habit-menu[open]) { z-index: 15; }
+.habit-card-controls:has(.habit-menu[open]) { z-index: 30; }
+.habit-menu { z-index: 1; }
+.habit-menu-items {
+  top: auto;
+  bottom: calc(100% + .45rem);
+  inset-inline-end: 0;
+  z-index: 40;
+}
+@media (max-width: 520px) {
+  .habit-check-area { flex-basis: 88px; padding: .7rem .45rem; }
+  .habit-check { flex-basis: 58px; width: 58px; height: 58px; min-height: 58px; }
+  .habit-progress-percent { font-size: .9rem; }
+  .habit-card-info { padding: .85rem 3.7rem .85rem .7rem; }
+  .habit-expand { margin-top: .4rem; }
+  .habit-menu-items { min-width: 135px; }
+}
