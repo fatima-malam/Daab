@@ -139,8 +139,15 @@ async function renderHabit(habit, completed) {
     logButton.setAttribute("aria-pressed", String(completed));
     logButton.setAttribute("aria-label", completed ? "إلغاء إنجاز العادة لهذا اليوم" : "تسجيل إنجاز العادة لهذا اليوم");
     logButton.title = completed ? "تم الإنجاز اليوم — اضغطي للإلغاء" : "تسجيل إنجاز اليوم";
-    logButton.innerHTML = `<span class="habit-progress-percent">${progressPercent}%</span><span class="habit-progress-track" aria-hidden="true"><span style="width: ${progressPercent}%"></span></span>`;
+    logButton.innerHTML = `<span class="habit-progress-percent">${progressPercent}%</span>`;
     progress.append(logButton);
+    const track = document.createElement("span");
+    track.className = "habit-progress-track";
+    track.setAttribute("aria-hidden", "true");
+    const trackFill = document.createElement("span");
+    trackFill.style.width = `${progressPercent}%`;
+    track.append(trackFill);
+    progress.append(track);
     const days = document.createElement("span");
     days.className = "habit-progress-days";
     days.textContent = `${completedDays} من ${requiredDays} يوم`;
@@ -226,12 +233,12 @@ async function renderHabit(habit, completed) {
 
   const controls = document.createElement("div");
   controls.className = "habit-card-controls";
-  controls.append(expandable, menu);
+  controls.append(menu);
 
   const top = document.createElement("div");
   top.className = "habit-card-top";
   top.append(progress, info, controls);
-  layout.append(top);
+  layout.append(top, expandable);
   card.append(layout);
   return card;
 }
