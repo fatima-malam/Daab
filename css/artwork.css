@@ -1,6 +1,9 @@
-/* Sidebar, habit header, and month artwork. Keep import order from style.css. */
+/* Sidebar, habit header, and month artwork. */
 
-object-fit: cover;
+/* Temporary artwork placeholders */
+.image-placeholder {
+  display: block;
+  object-fit: cover;
   background: #eeeae2;
 }
 
@@ -176,8 +179,3 @@ object-fit: cover;
 @media (max-width: 760px) {
   .month-artwork { min-height: 100px; }
 }
-
-
-/* Calendar cells: subdued numerals and distributed habit markers. */
-.calendar-day {
-  min-height: 34px;
