@@ -1,6 +1,9 @@
-/* Archive scrolling and evaluation history. Keep import order from style.css. */
+/* Archive scrolling and evaluation history. */
 
-min-height: 100vh;
+/* Archive page: restore normal document scrolling without affecting the habit dashboard */
+body.archive-page {
+  height: auto;
+  min-height: 100vh;
   min-height: 100dvh;
   overflow-x: hidden;
   overflow-y: auto;
@@ -87,8 +90,3 @@ body.archive-page .archive-calendar-section {
   .history-card { padding: .9rem; }
   .history-card-heading { align-items: flex-start; }
 }
-
-
-/* Temporary artwork placeholders */
-.image-placeholder {
-  display: block;
