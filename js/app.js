@@ -225,8 +225,6 @@ async function renderHabit(habit, completed) {
   if (stepActions.childElementCount) stepSection.append(stepActions);
   expandable.append(stepSection);
 
-  info.append(expandable);
-
   const controls = document.createElement("div");
   controls.className = "habit-card-controls";
   controls.append(menu);
@@ -235,6 +233,7 @@ async function renderHabit(habit, completed) {
   top.className = "habit-card-top";
   top.append(progress, info, controls);
   layout.append(top);
+  layout.append(expandable);
   card.append(layout);
   return card;
 }
