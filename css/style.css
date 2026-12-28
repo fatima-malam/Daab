@@ -2445,7 +2445,7 @@ body.archive-page .archive-calendar-section {
 }
 
 
-/* Experimental striped progress ring: diagonal multicolor texture replaces the solid arc. */
+/* Striped progress ring: diagonal texture in shades of the habit color. */
 .habit-check {
   position: relative;
   isolation: isolate;
@@ -2472,10 +2472,10 @@ body.archive-page .archive-calendar-section {
 .habit-check::after {
   background: repeating-linear-gradient(
     135deg,
-    #718fd5 0 2px,
-    #a08ed2 2px 4px,
-    #7fc2c5 4px 6px,
-    #d0c5e7 6px 8px
+    var(--habit-color, #78936f) 0 2px,
+    color-mix(in srgb, var(--habit-color, #78936f) 65%, white) 2px 4px,
+    var(--habit-color, #78936f) 4px 6px,
+    color-mix(in srgb, var(--habit-color, #78936f) 35%, white) 6px 8px
   );
   -webkit-mask:
     conic-gradient(from -90deg, #000 0 var(--progress, 0%), transparent var(--progress, 0%) 100%),
