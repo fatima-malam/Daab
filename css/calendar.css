@@ -1,6 +1,8 @@
-/* Calendar and archive foundations. Keep import order from style.css. */
+/* Calendar and archive foundations. */
 
-margin: 1.5rem 0 1.25rem;
+/* Habit calendar */
+.calendar-section {
+  margin: 1.5rem 0 1.25rem;
   padding: 1rem;
   border: 1px solid #e5e0d6;
   border-radius: 15px;
@@ -23,6 +25,7 @@ margin: 1.5rem 0 1.25rem;
   padding: .15rem .1rem .8rem;
 }
 .month-card {
+  min-width: 0;
   min-width: 0;
   padding: .8rem;
   border: 1px solid #eeeae2;
@@ -169,8 +172,3 @@ margin: 1.5rem 0 1.25rem;
   .archive-calendar-grid { grid-template-columns: 1fr; }
   .archive-heading { align-items: start; }
 }
-
-
-/* Section navigation */
-[data-view][hidden] { display: none !important; }
-.side-nav {
